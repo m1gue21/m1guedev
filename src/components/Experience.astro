@@ -112,19 +112,22 @@ const t = translations.en;
                         item.stack.map((tech) => {
                           const icon = getTechIcon(tech);
                           const color = icon.color.length === 6 ? icon.color : "3b82f6";
+                          const iconSrc = getTechIconSrc(tech, "brand");
                           return (
                             <span
                               class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-white"
                               style={`background:${hexToRgba(color, 0.15)};border:1px solid ${hexToRgba(color, 0.25)}`}
                             >
-                              <img
-                                src={getTechIconSrc(tech, "brand")}
-                                alt=""
-                                width="16"
-                                height="16"
-                                class="h-4 w-4"
-                                loading="lazy"
-                              />
+                              {iconSrc && (
+                                <img
+                                  src={iconSrc}
+                                  alt=""
+                                  width="16"
+                                  height="16"
+                                  class="h-4 w-4"
+                                  loading="lazy"
+                                />
+                              )}
                               {tech}
                             </span>
                           );

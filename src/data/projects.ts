@@ -46,6 +46,19 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "kevin-jewelry",
+    accentBar: "from-amber-500 to-rose-500",
+    stack: [
+      "Shopify",
+      "Liquid",
+      "Shopify CLI",
+      "Storefront API",
+      "Admin API",
+      "Tailwind CSS",
+      "Theme App Extensions",
+    ],
+  },
+  {
     id: "magic-stars",
     accentBar: "from-cyan-500 to-blue-500",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "Tailwind CSS"],

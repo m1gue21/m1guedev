@@ -50,7 +50,25 @@ const t = translations.en;
             class={`stack-card glass-card stack-grid-item reveal-item group flex flex-col items-center gap-3 p-4 sm:p-5 ${tech.category === "frontend" ? "" : "hidden-tab"}`}
             data-category={tech.category}
           >
-                  <SimpleIcon slug={tech.slug} color={tech.color} name={tech.name} size={40} local={tech.local} />
+            {
+              tech.textOnly ? (
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg text-[10px] font-bold leading-tight text-white transition-transform duration-300 group-hover:scale-110"
+                  style={`background:rgba(${parseInt(tech.color.slice(0, 2), 16)}, ${parseInt(tech.color.slice(2, 4), 16)}, ${parseInt(tech.color.slice(4, 6), 16)}, 0.2); border:1px solid rgba(${parseInt(tech.color.slice(0, 2), 16)}, ${parseInt(tech.color.slice(2, 4), 16)}, ${parseInt(tech.color.slice(4, 6), 16)}, 0.35)`}
+                  aria-hidden="true"
+                >
+                  {tech.name
+                    .split(/[\s/]+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((w) => w[0])
+                    .join("")
+                    .toUpperCase()}
+                </div>
+              ) : (
+                <SimpleIcon slug={tech.slug} color={tech.color} name={tech.name} size={40} local={tech.local} />
+              )
+            }
             <span class="text-center text-xs font-medium text-muted transition-colors group-hover:text-white">
               {tech.name}
             </span>

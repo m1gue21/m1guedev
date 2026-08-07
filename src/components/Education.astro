@@ -1,0 +1,80 @@
+---
+import { education } from "../data/education";
+import { translations } from "../i18n/translations";
+
+const t = translations.en;
+---
+
+<section id="education" class="section-padding relative">
+  <div
+    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.04)_0%,transparent_60%)]"
+  ></div>
+
+  <div class="container-main relative">
+    <div class="reveal">
+      <h2 class="section-heading" data-i18n="education.title">{t.education.title}</h2>
+      <p class="mt-6 max-w-2xl text-muted" data-i18n="education.subtitle">
+        {t.education.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {
+        education.map((item, i) => {
+          const data = t.education.items[item.id];
+          return (
+            <article
+              class="education-card glass-card reveal-item flex flex-col p-6"
+              style={`transition-delay: ${i * 100}ms`}
+            >
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <h3
+                  class="text-lg font-bold text-white"
+                  data-i18n={`education.items.${item.id}.degree`}
+                >
+                  {data.degree}
+                </h3>
+                {
+                  item.inProgress && (
+                    <span class="edu-progress-badge">
+                      <span data-i18n="education.inProgress">{t.education.inProgress}</span>
+                    </span>
+                  )
+                }
+              </div>
+
+              <p
+                class="mt-2 text-sm font-medium text-secondary"
+                data-i18n={`education.items.${item.id}.institution`}
+              >
+                {data.institution}
+              </p>
+
+              {
+                data.period && (
+                  <p
+                    class="mt-2 text-xs text-muted"
+                    data-i18n={`education.items.${item.id}.period`}
+                  >
+                    {data.period}
+                  </p>
+                )
+              }
+
+              {
+                data.description && (
+                  <p
+                    class="mt-4 flex-1 text-sm leading-relaxed text-muted"
+                    data-i18n={`education.items.${item.id}.description`}
+                  >
+                    {data.description}
+                  </p>
+                )
+              }
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

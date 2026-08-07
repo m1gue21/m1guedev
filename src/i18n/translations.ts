@@ -44,6 +44,20 @@ export interface Translations {
     current: string;
     items: Record<string, { company: string; role: string; impact: string }>;
   };
+  education: {
+    title: string;
+    subtitle: string;
+    inProgress: string;
+    items: Record<
+      string,
+      {
+        degree: string;
+        institution: string;
+        period?: string;
+        description?: string;
+      }
+    >;
+  };
   contact: {
     title: string;
     subtitle: string;
@@ -61,10 +75,10 @@ export const translations: Record<Locale, Translations> = {
     meta: {
       title: "Miguel Angel Gallego | Software Engineer & Fullstack Developer",
       description:
-        "Software Engineer focused on scalable digital products, modern web applications, and AI-powered solutions. Based in Manizales, Colombia.",
+        "Fullstack Software Engineer with 4+ years of experience building scalable web apps, mobile solutions, Shopify e-commerce themes, and AI-powered systems. Based in Manizales, Colombia. Open to remote work.",
     },
     nav: {
-      links: ["About", "Stack", "Projects", "Experience", "Contact"],
+      links: ["About", "Stack", "Projects", "Experience", "Education", "Contact"],
     },
     hero: {
       available: "Available for remote work",
@@ -81,7 +95,7 @@ export const translations: Record<Locale, Translations> = {
     about: {
       title: "About",
       textHtml:
-        'Software Engineer focused on building <span class="highlight-cyan">scalable</span> digital products, modern web applications, and <span class="highlight-cyan">AI-powered</span> solutions. I enjoy understanding business challenges and turning them into reliable, <span class="highlight-cyan">maintainable</span> technical solutions.',
+        'Software Engineer focused on building <span class="highlight-cyan">scalable</span> digital products, modern web applications, and <span class="highlight-cyan">AI-powered</span> solutions. I enjoy understanding business challenges and turning them into reliable, <span class="highlight-cyan">maintainable</span> technical solutions.<br /><br />Languages: Spanish (native) · English (professional, B2+)',
       highlights: [
         { value: "4+", label: "Years of Experience" },
         { value: "50+", label: "Projects Delivered" },
@@ -94,6 +108,7 @@ export const translations: Record<Locale, Translations> = {
       categories: {
         frontend: "Frontend",
         backend: "Backend",
+        ecommerce: "E-commerce",
         cloud: "Cloud & DevOps",
         ai: "AI",
         mobile: "Mobile",
@@ -122,6 +137,13 @@ export const translations: Record<Locale, Translations> = {
             dashboard: "ExpenseTrack analytics dashboard",
             admin: "ExpenseTrack admin panel",
           },
+        },
+        "kevin-jewelry": {
+          name: "Kevin Jewelry",
+          subtitle: "E-commerce & Internal Management Platform",
+          description:
+            "Full custom Shopify theme development and internal management platform (Sistema Monarch) for a jewelry retail client. Built advanced Liquid components, integrated Theme App Extensions, Storefront API and Admin API, and optimized load times and checkout flow.",
+          impact: "Private client",
         },
         "magic-stars": {
           name: "Magic Stars",
@@ -160,7 +182,7 @@ export const translations: Record<Locale, Translations> = {
       items: {
         freeagentsdev: {
           company: "Freeagentsdev",
-          role: "Founder & Lead Software Engineer",
+          role: "Lead Fullstack Engineer",
           impact:
             "Founded and led a 4-developer software studio delivering custom web apps, e-commerce platforms and AI-powered solutions for SMBs with 100–500 active users per client.",
         },
@@ -172,9 +194,9 @@ export const translations: Record<Locale, Translations> = {
         },
         sinapsis: {
           company: "SINAPSIS",
-          role: "Frontend Developer",
+          role: "Fullstack Engineer",
           impact:
-            "Developed performant web apps with Next.js and React, built reusable component libraries, and contributed to CI/CD pipelines using Azure DevOps within agile Scrum teams.",
+            "Built scalable web apps and backend services using Next.js, React, Node.js (NestJS), and TypeScript; implemented automated test suites (unit + integration) with Jest and React Testing Library; automated CI/CD pipelines with Azure DevOps in an Agile Scrum environment.",
         },
         umanizales: {
           company: "Universidad de Manizales",
@@ -187,6 +209,31 @@ export const translations: Record<Locale, Translations> = {
           role: "Junior Frontend Developer",
           impact:
             "Contributed to the Angular 12 → 16 migration of the admin panel, improving stability, security compliance and maintainability for a SaaS product used by 1,200+ business clients.",
+        },
+      },
+    },
+    education: {
+      title: "Education",
+      subtitle: "Academic background and ongoing specialization.",
+      inProgress: "In Progress",
+      items: {
+        cybersecurity: {
+          degree: "Cybersecurity Specialization",
+          institution: "Universidad Iberoamericana",
+          period: "2026 – In Progress",
+          description:
+            "Focus on web application security, vulnerability analysis, penetration testing, and secure infrastructure.",
+        },
+        "software-engineering": {
+          degree: "B.S. in Software Engineering",
+          institution: "Universidad Iberoamericana",
+          period: "Graduated",
+          description:
+            "Software architecture, design patterns, databases, and requirements engineering.",
+        },
+        sena: {
+          degree: "Software Programming Technologist",
+          institution: "SENA",
         },
       },
     },
@@ -208,10 +255,10 @@ export const translations: Record<Locale, Translations> = {
     meta: {
       title: "Miguel Angel Gallego | Ingeniero de Software & Desarrollador Fullstack",
       description:
-        "Ingeniero de Software enfocado en productos digitales escalables, aplicaciones web modernas y soluciones con IA. Basado en Manizales, Colombia.",
+        "Ingeniero de Software Fullstack con más de 4 años de experiencia construyendo aplicaciones web escalables, soluciones móviles, temas e-commerce en Shopify y sistemas con IA. Basado en Manizales, Colombia. Abierto a trabajo remoto.",
     },
     nav: {
-      links: ["Sobre mí", "Stack", "Proyectos", "Experiencia", "Contacto"],
+      links: ["Sobre mí", "Stack", "Proyectos", "Experiencia", "Educación", "Contacto"],
     },
     hero: {
       available: "Disponible para trabajo remoto",
@@ -228,7 +275,7 @@ export const translations: Record<Locale, Translations> = {
     about: {
       title: "Sobre mí",
       textHtml:
-        'Ingeniero de Software enfocado en construir productos digitales <span class="highlight-cyan">escalables</span>, aplicaciones web modernas y soluciones <span class="highlight-cyan">potenciadas por IA</span>. Disfruto entender los desafíos del negocio y convertirlos en soluciones técnicas confiables y <span class="highlight-cyan">mantenibles</span>.',
+        'Ingeniero de Software enfocado en construir productos digitales <span class="highlight-cyan">escalables</span>, aplicaciones web modernas y soluciones <span class="highlight-cyan">potenciadas por IA</span>. Disfruto entender los desafíos del negocio y convertirlos en soluciones técnicas confiables y <span class="highlight-cyan">mantenibles</span>.<br /><br />Idiomas: Español (nativo) · Inglés (profesional, B2+)',
       highlights: [
         { value: "4+", label: "Años de Experiencia" },
         { value: "50+", label: "Proyectos Entregados" },
@@ -241,6 +288,7 @@ export const translations: Record<Locale, Translations> = {
       categories: {
         frontend: "Frontend",
         backend: "Backend",
+        ecommerce: "E-commerce",
         cloud: "Cloud & DevOps",
         ai: "IA",
         mobile: "Mobile",
@@ -269,6 +317,13 @@ export const translations: Record<Locale, Translations> = {
             dashboard: "Dashboard analítico de ExpenseTrack",
             admin: "Panel de administración de ExpenseTrack",
           },
+        },
+        "kevin-jewelry": {
+          name: "Kevin Jewelry",
+          subtitle: "E-commerce y Plataforma de Gestión Interna",
+          description:
+            "Desarrollo completo de tema Shopify personalizado y plataforma de gestión interna (Sistema Monarch) para un cliente de joyería retail. Construí componentes avanzados en Liquid, integré Theme App Extensions, Storefront API y Admin API, y optimicé tiempos de carga y el flujo de checkout.",
+          impact: "Cliente privado",
         },
         "magic-stars": {
           name: "Magic Stars",
@@ -307,7 +362,7 @@ export const translations: Record<Locale, Translations> = {
       items: {
         freeagentsdev: {
           company: "Freeagentsdev",
-          role: "Fundador & Lead Software Engineer",
+          role: "Lead Fullstack Engineer",
           impact:
             "Fundé y lideré un estudio de software de 4 desarrolladores entregando aplicaciones web, e-commerce y soluciones con IA para pymes con 100–500 usuarios activos por cliente.",
         },
@@ -319,9 +374,9 @@ export const translations: Record<Locale, Translations> = {
         },
         sinapsis: {
           company: "SINAPSIS",
-          role: "Desarrollador Frontend",
+          role: "Fullstack Engineer",
           impact:
-            "Desarrollé aplicaciones web con Next.js y React, construí librerías de componentes reutilizables y contribuí a pipelines CI/CD con Azure DevOps en equipos ágiles Scrum.",
+            "Construí aplicaciones web escalables y servicios backend con Next.js, React, Node.js (NestJS) y TypeScript; implementé suites de pruebas automatizadas (unitarias + integración) con Jest y React Testing Library; automatizé pipelines CI/CD con Azure DevOps en un entorno Agile Scrum.",
         },
         umanizales: {
           company: "Universidad de Manizales",
@@ -334,6 +389,31 @@ export const translations: Record<Locale, Translations> = {
           role: "Junior Frontend Developer",
           impact:
             "Contribuí a la migración de Angular 12 → 16 del panel administrativo, mejorando estabilidad, seguridad y mantenibilidad de un producto SaaS usado por 1,200+ empresas clientes.",
+        },
+      },
+    },
+    education: {
+      title: "Educación",
+      subtitle: "Formación académica y especialización en curso.",
+      inProgress: "En curso",
+      items: {
+        cybersecurity: {
+          degree: "Especialización en Ciberseguridad",
+          institution: "Universidad Iberoamericana",
+          period: "2026 – En curso",
+          description:
+            "Enfoque en seguridad de aplicaciones web, análisis de vulnerabilidades, pruebas de penetración e infraestructura segura.",
+        },
+        "software-engineering": {
+          degree: "Ingeniería de Software",
+          institution: "Universidad Iberoamericana",
+          period: "Graduado",
+          description:
+            "Arquitectura de software, patrones de diseño, bases de datos e ingeniería de requisitos.",
+        },
+        sena: {
+          degree: "Tecnólogo en Programación de Software",
+          institution: "SENA",
         },
       },
     },
