@@ -50,6 +50,14 @@ const langLabel = locale === "es" ? "Idioma" : "Language";
           </a>
         ))}
       </div>
+      <a
+        href={whatsappUrl(t.contact.whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-600 xl:inline-block"
+      >
+        {t.nav.cta}<span class="sr-only"> {locale === "es" ? "(se abre en una pestaña nueva)" : "(opens in a new tab)"}</span>
+      </a>
     </div>
 
     <!-- Mobile -->
@@ -120,7 +128,18 @@ const langLabel = locale === "es" ? "Idioma" : "Language";
     </ul>
   </nav>
 
-  <div class="border-t border-white/10 px-6 py-5">
+  <div class="border-t border-white/10 px-6 pt-5">
+    <a
+      href={whatsappUrl(t.contact.whatsappMessage)}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block rounded-xl bg-blue-700 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-blue-600"
+    >
+      {t.nav.cta}<span class="sr-only"> {locale === "es" ? "(se abre en una pestaña nueva)" : "(opens in a new tab)"}</span>
+    </a>
+  </div>
+
+  <div class="px-6 py-5">
     <p class="mb-3 text-xs font-medium uppercase tracking-wider text-text-muted">{langLabel}</p>
     <div class="lang-pill w-fit" role="group" aria-label={langLabel}>
         {langs.map((l) => (

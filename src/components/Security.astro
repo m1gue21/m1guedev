@@ -1,0 +1,107 @@
+---
+import { whatsappUrl } from "../data/site";
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = translations[locale];
+const s = t.security;
+const newTab = locale === "es" ? "(se abre en una pestaña nueva)" : "(opens in a new tab)";
+---
+
+<section id="security" class="section-padding relative bg-bg-secondary">
+  <div class="container-main">
+    <div class="reveal">
+      <h2 class="section-heading">{s.title}</h2>
+      <p class="mt-6 max-w-2xl text-muted">{s.subtitle}</p>
+    </div>
+
+    <!-- Achievement -->
+    <div class="reveal glass-card mt-12 flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:gap-6">
+      <span
+        class="badge-text w-fit shrink-0 rounded-full bg-secondary/15 px-3 py-1 text-secondary ring-1 ring-secondary/30"
+      >
+        {s.achievement.badge}
+      </span>
+      <div>
+        <h3 class="text-xl font-bold text-white">{s.achievement.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{s.achievement.text}</p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <!-- What I review -->
+      <div class="reveal glass-card p-6">
+        <h3 class="text-lg font-bold text-white">{s.reviewTitle}</h3>
+        <ul class="mt-5 space-y-4">
+          {
+            s.reviewItems.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
+                <p class="text-sm leading-relaxed text-muted">
+                  <strong class="font-semibold text-white">{item.title}.</strong> {item.text}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- How I work -->
+      <div class="reveal glass-card p-6" style="transition-delay: 100ms">
+        <h3 class="text-lg font-bold text-white">{s.processTitle}</h3>
+        <ol class="mt-5 space-y-4">
+          {
+            s.processSteps.map((step, i) => (
+              <li class="flex gap-4">
+                <span
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/20 text-sm font-bold text-secondary"
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <p class="text-sm leading-relaxed text-muted">
+                  <strong class="font-semibold text-white">{step.title}.</strong> {step.text}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <!-- Service -->
+    <div
+      class="reveal glass-card mt-6 flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between"
+      style="transition-delay: 150ms"
+    >
+      <div class="max-w-xl">
+        <span
+          class="badge-text mb-3 inline-block rounded-full bg-violet-500/15 px-3 py-1 text-violet-300 ring-1 ring-violet-500/30"
+        >
+          {s.service.badge}
+        </span>
+        <h3 class="text-xl font-bold text-white">{s.service.name}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{s.service.text}</p>
+      </div>
+      <div class="flex flex-col items-start gap-4 md:items-end">
+        <p class="text-white">
+          <span class="text-sm text-muted">{s.service.priceLabel}</span>
+          <span class="block text-2xl font-extrabold md:text-right">{s.service.price}</span>
+        </p>
+        <a
+          href={whatsappUrl(t.contact.whatsappMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          {s.service.cta}<span class="sr-only"> {newTab}</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="reveal mt-6 text-sm text-muted">{s.note}</p>
+  </div>
+</section>

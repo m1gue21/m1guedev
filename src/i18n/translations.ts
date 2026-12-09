@@ -2,7 +2,7 @@ export type Locale = "en" | "es";
 
 export interface Translations {
   meta: { title: string; description: string; ogImageAlt: string };
-  nav: { links: string[] };
+  nav: { links: string[]; cta: string };
   hero: {
     available: string;
     role: string;
@@ -11,6 +11,38 @@ export interface Translations {
     ctaSecurity: string;
     ctaProjects: string;
     facts: { value: string; label: string }[];
+  };
+  security: {
+    title: string;
+    subtitle: string;
+    achievement: { badge: string; title: string; text: string };
+    reviewTitle: string;
+    reviewItems: { title: string; text: string }[];
+    processTitle: string;
+    processSteps: { title: string; text: string }[];
+    service: { badge: string; name: string; priceLabel: string; price: string; text: string; cta: string };
+    note: string;
+  };
+  report: {
+    title: string;
+    subtitle: string;
+    badge: string;
+    docTitle: string;
+    meta: { label: string; value: string }[];
+    summaryTitle: string;
+    tableCaption: string;
+    columns: { id: string; finding: string; severity: string; status: string };
+    findings: { id: string; title: string; severity: string; status: string }[];
+    detailTitle: string;
+    detail: { label: string; value: string }[];
+    footnote: string;
+  };
+  research: {
+    title: string;
+    subtitle: string;
+    text: string;
+    points: string[];
+    note: string;
   };
   about: {
     title: string;
@@ -82,7 +114,8 @@ export const translations: Record<Locale, Translations> = {
       ogImageAlt: "Miguel Angel Gallego — Web & API security, software engineer",
     },
     nav: {
-      links: ["About", "Stack", "Projects", "Experience", "Education", "Contact"],
+      links: ["Security", "About", "Skills", "Projects", "Experience", "Contact"],
+      cta: "Security review",
     },
     hero: {
       available: "Remote work from Manizales · Serving all of Colombia",
@@ -98,6 +131,83 @@ export const translations: Record<Locale, Translations> = {
         { value: "5th", label: "DragonJarCon 2026 CTF" },
         { value: "ES · EN", label: "Spanish and English" },
       ],
+    },
+    security: {
+      title: "Security",
+      subtitle:
+        "Applied security for websites and APIs: find the problem, fix it and confirm it is closed.",
+      achievement: {
+        badge: "Achievement",
+        title: "5th place at the DragonJarCon 2026 CTF",
+        // TODO: confirm the exact CTF category/format and link to the official result.
+        text: "DragonJarCon is a cybersecurity conference organized in Colombia by the DragonJar community. Its CTF (Capture The Flag) is a competition where participants solve security challenges in controlled, authorized environments.",
+      },
+      reviewTitle: "What I review",
+      reviewItems: [
+        { title: "Forms", text: "Input validation and error handling." },
+        { title: "Authentication and sessions", text: "Sign-in, cookies, account recovery and sign-out." },
+        { title: "APIs", text: "Per-resource authorization, rate limits and error responses." },
+        { title: "Server configuration", text: "Security headers, HTTPS and permissions." },
+        { title: "Dependencies", text: "Libraries with known vulnerabilities and unsupported versions." },
+        { title: "Data exposure", text: "Excess data in responses, secrets in code and logs." },
+      ],
+      processTitle: "How I work",
+      processSteps: [
+        { title: "Written authorization and scope", text: "Before testing anything, we sign which systems are reviewed, what is allowed and when." },
+        { title: "Controlled review", text: "Testing only within the agreed scope, without disrupting your business." },
+        { title: "Findings report", text: "Each finding with its impact, priority and how to fix it." },
+        { title: "Fix and verification", text: "I apply or support the fixes and confirm the problem is closed." },
+      ],
+      service: {
+        badge: "Service",
+        name: "Quick security review",
+        priceLabel: "From",
+        price: "COP 350,000 per site",
+        text: "Review of one website with a findings report and recommendations. The final price depends on the scope agreed in writing.",
+        cta: "Request a security review",
+      },
+      note: "I only work on my own systems or on clients' systems with their written authorization.",
+    },
+    report: {
+      title: "Sample report",
+      subtitle: "This is what a findings report looks like. It is a model so you know what you would receive.",
+      badge: "Sample · fictional data",
+      docTitle: "Security review report — lab web application",
+      meta: [
+        { label: "System reviewed", value: "Web application in my own lab (not a real client)" },
+        { label: "Scope", value: "Site and API of the lab application" },
+        { label: "Authorization", value: "Sample authorization document" },
+        { label: "Summary", value: "4 findings: 1 high, 2 medium, 1 low" },
+      ],
+      summaryTitle: "Findings summary",
+      tableCaption: "Findings in the sample report",
+      columns: { id: "ID", finding: "Finding", severity: "Severity", status: "Status" },
+      findings: [
+        { id: "F-01", title: "The API returns other users' data when the resource identifier is changed", severity: "High", status: "Fixed and verified" },
+        { id: "F-02", title: "Session cookies lack the Secure and HttpOnly attributes", severity: "Medium", status: "Fixed and verified" },
+        { id: "F-03", title: "Sign-in does not limit failed attempts", severity: "Medium", status: "Fixed and verified" },
+        { id: "F-04", title: "Security headers are missing (CSP, HSTS)", severity: "Low", status: "Fixed and verified" },
+      ],
+      detailTitle: "Finding F-01 in detail",
+      detail: [
+        { label: "What happens", value: "The server returns a resource's information without checking that it belongs to the requesting user." },
+        { label: "Impact", value: "An authenticated user could see other users' data." },
+        { label: "Recommendation", value: "Check on the server, on every request, that the resource belongs to the authenticated user, and respond 403 otherwise." },
+        { label: "Verification", value: "Automated tests confirming the 403 response, and a repeat of the review after the fix." },
+      ],
+      footnote: "Invented report for demonstration purposes. It contains no real client data.",
+    },
+    research: {
+      title: "Research",
+      subtitle: "MCP agents in a security lab",
+      // TODO: confirm this summary faithfully describes the real work and decide whether to link an article.
+      text: "In my own isolated lab with no real data, I explore how AI agents connected through MCP (Model Context Protocol) can support defensive work: organizing findings, drafting and reviewing reports, and confirming that a fix was applied.",
+      points: [
+        "Only my own lab systems, never third-party targets.",
+        "A person reviews and approves every result before it is used.",
+        "No client data or real credentials.",
+      ],
+      note: "I am not publishing technical details of this work yet.",
     },
     about: {
       title: "About",
@@ -270,7 +380,8 @@ export const translations: Record<Locale, Translations> = {
       ogImageAlt: "Miguel Ángel Gallego — Seguridad de aplicaciones web y APIs, ingeniero de software",
     },
     nav: {
-      links: ["Sobre mí", "Stack", "Proyectos", "Experiencia", "Educación", "Contacto"],
+      links: ["Seguridad", "Sobre mí", "Habilidades", "Proyectos", "Experiencia", "Contacto"],
+      cta: "Revisión de seguridad",
     },
     hero: {
       available: "Trabajo remoto desde Manizales · Atiendo todo Colombia",
@@ -286,6 +397,83 @@ export const translations: Record<Locale, Translations> = {
         { value: "5.º", label: "CTF DragonJarCon 2026" },
         { value: "ES · EN", label: "Español e inglés" },
       ],
+    },
+    security: {
+      title: "Seguridad",
+      subtitle:
+        "Seguridad aplicada para sitios web y APIs: encontrar el problema, corregirlo y comprobar que quedó cerrado.",
+      achievement: {
+        badge: "Logro",
+        title: "5.º puesto en el CTF de DragonJarCon 2026",
+        // TODO: confirmar nombre exacto de la categoría/modalidad del CTF y enlace al resultado oficial.
+        text: "DragonJarCon es un congreso de ciberseguridad organizado en Colombia por la comunidad DragonJar. Su CTF (Capture The Flag) es una competencia donde se resuelven retos de seguridad en entornos controlados y autorizados.",
+      },
+      reviewTitle: "Qué reviso",
+      reviewItems: [
+        { title: "Formularios", text: "Validación de entradas y manejo de errores." },
+        { title: "Autenticación y sesiones", text: "Inicio de sesión, cookies, recuperación de cuenta y cierre de sesión." },
+        { title: "APIs", text: "Autorización por recurso, límites de uso y respuestas de error." },
+        { title: "Configuración del servidor", text: "Cabeceras de seguridad, HTTPS y permisos." },
+        { title: "Dependencias", text: "Librerías con vulnerabilidades conocidas y versiones sin soporte." },
+        { title: "Exposición de datos", text: "Datos de más en respuestas, secretos en el código y registros." },
+      ],
+      processTitle: "Cómo trabajo",
+      processSteps: [
+        { title: "Autorización y alcance por escrito", text: "Antes de probar nada se firma qué sistemas se revisan, qué se puede hacer y en qué fechas." },
+        { title: "Revisión controlada", text: "Pruebas solo dentro del alcance acordado, sin afectar la operación del negocio." },
+        { title: "Informe de hallazgos", text: "Cada hallazgo con su impacto, prioridad y la forma de corregirlo." },
+        { title: "Corrección y verificación", text: "Aplico o acompaño las correcciones y compruebo que el problema quedó cerrado." },
+      ],
+      service: {
+        badge: "Servicio",
+        name: "Revisión rápida de seguridad",
+        priceLabel: "Desde",
+        price: "350.000 COP por sitio",
+        text: "Revisión de un sitio web con informe de hallazgos y recomendaciones. El precio final depende del alcance acordado por escrito.",
+        cta: "Pedir revisión de seguridad",
+      },
+      note: "Solo trabajo sobre sistemas propios o de clientes que me autorizan por escrito.",
+    },
+    report: {
+      title: "Ejemplo de informe",
+      subtitle: "Así se ve un informe de hallazgos. Es un modelo para que sepas qué recibirías.",
+      badge: "Ejemplo · datos ficticios",
+      docTitle: "Informe de revisión de seguridad — aplicación web de laboratorio",
+      meta: [
+        { label: "Sistema revisado", value: "Aplicación web de laboratorio propio (no es un cliente real)" },
+        { label: "Alcance", value: "Sitio y API de la aplicación de laboratorio" },
+        { label: "Autorización", value: "Documento de autorización de ejemplo" },
+        { label: "Resumen", value: "4 hallazgos: 1 alta, 2 medias, 1 baja" },
+      ],
+      summaryTitle: "Resumen de hallazgos",
+      tableCaption: "Hallazgos del informe de ejemplo",
+      columns: { id: "ID", finding: "Hallazgo", severity: "Severidad", status: "Estado" },
+      findings: [
+        { id: "H-01", title: "La API entrega datos de otros usuarios si se cambia el identificador del recurso", severity: "Alta", status: "Corregido y verificado" },
+        { id: "H-02", title: "Cookies de sesión sin los atributos Secure y HttpOnly", severity: "Media", status: "Corregido y verificado" },
+        { id: "H-03", title: "El inicio de sesión no limita los intentos fallidos", severity: "Media", status: "Corregido y verificado" },
+        { id: "H-04", title: "Faltan cabeceras de seguridad (CSP, HSTS)", severity: "Baja", status: "Corregido y verificado" },
+      ],
+      detailTitle: "Detalle del hallazgo H-01",
+      detail: [
+        { label: "Qué pasa", value: "El servidor responde con la información de un recurso sin comprobar que pertenece al usuario que lo pide." },
+        { label: "Impacto", value: "Un usuario autenticado podría ver datos de otros usuarios." },
+        { label: "Recomendación", value: "Comprobar en el servidor, en cada petición, que el recurso pertenece al usuario autenticado, y responder 403 en caso contrario." },
+        { label: "Verificación", value: "Pruebas automáticas que confirman la respuesta 403 y repetición de la revisión tras la corrección." },
+      ],
+      footnote: "Informe inventado con fines de demostración. No contiene datos de clientes reales.",
+    },
+    research: {
+      title: "Investigación",
+      subtitle: "Agentes MCP en un laboratorio de seguridad",
+      // TODO: confirmar que este resumen describe fielmente el trabajo real y decidir si se publica un enlace o artículo.
+      text: "En un laboratorio propio, aislado y sin datos reales, exploro cómo los agentes de IA conectados mediante MCP (Model Context Protocol) pueden apoyar el trabajo defensivo: ordenar hallazgos, redactar y revisar informes y comprobar que una corrección quedó aplicada.",
+      points: [
+        "Solo sistemas propios del laboratorio, nunca objetivos de terceros.",
+        "Una persona revisa y aprueba cada resultado antes de usarlo.",
+        "Sin datos de clientes ni credenciales reales.",
+      ],
+      note: "Todavía no publico detalles técnicos de este trabajo.",
     },
     about: {
       title: "Sobre mí",

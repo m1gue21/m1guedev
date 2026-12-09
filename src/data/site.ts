@@ -6,7 +6,7 @@ export const site = {
   whatsappNumber: "573116010284",
   github: "https://github.com/m1gue21",
   location: "Colombia (remoto desde Manizales)",
-  navHrefs: ["#about", "#stack", "#projects", "#experience", "#education", "#contact"],
+  navHrefs: ["#security", "#about", "#stack", "#projects", "#experience", "#contact"],
   seo: {
     /** Banner image — optimal aspect ratio for og:twitter cards (1024×273) */
     ogImage: "/images/og-image.png",
