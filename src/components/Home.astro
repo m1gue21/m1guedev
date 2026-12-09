@@ -1,6 +1,9 @@
 ---
 import Navbar from "./Navbar.astro";
 import Hero from "./Hero.astro";
+import Security from "./Security.astro";
+import SampleReport from "./SampleReport.astro";
+import Research from "./Research.astro";
 import About from "./About.astro";
 import Stack from "./Stack.astro";
 import Projects from "./Projects.astro";
@@ -19,6 +22,9 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 <Navbar locale={locale} />
 <main id="main-content">
   <Hero locale={locale} />
+  <Security locale={locale} />
+  <SampleReport locale={locale} />
+  <Research locale={locale} />
   <About locale={locale} />
   <Stack locale={locale} />
   <Projects locale={locale} />

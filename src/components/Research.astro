@@ -1,0 +1,33 @@
+---
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const r = translations[locale].research;
+---
+
+<section id="research" class="section-padding">
+  <div class="container-main">
+    <div class="reveal">
+      <h2 class="section-heading">{r.title}</h2>
+      <p class="mt-6 max-w-2xl font-medium text-white">{r.subtitle}</p>
+    </div>
+
+    <div class="reveal glass-card mt-10 max-w-3xl p-6">
+      <p class="leading-relaxed text-muted">{r.text}</p>
+      <ul class="mt-5 space-y-3">
+        {
+          r.points.map((p) => (
+            <li class="flex gap-3 text-sm text-muted">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 text-sm italic text-muted">{r.note}</p>
+    </div>
+  </div>
+</section>
