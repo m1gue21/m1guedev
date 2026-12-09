@@ -60,12 +60,15 @@ export interface Translations {
     badge: string;
     featuredBadge: string;
     links: { demo: string; github: string; caseStudy: string };
+    labels: { problem: string; did: string; result: string };
     items: Record<
       string,
       {
         name: string;
         subtitle: string;
-        description: string;
+        problem: string;
+        did: string;
+        result?: string;
         impact: string;
         screenshots?: Record<string, string>;
       }
@@ -75,7 +78,10 @@ export interface Translations {
     title: string;
     subtitle: string;
     current: string;
-    items: Record<string, { company: string; role: string; impact: string }>;
+    items: Record<
+      string,
+      { company: string; role: string; impact: string; period: string; duration: string; location: string }
+    >;
   };
   education: {
     title: string;
@@ -212,17 +218,18 @@ export const translations: Record<Locale, Translations> = {
     about: {
       title: "About",
       textHtml:
-        'Software Engineer focused on building <span class="highlight-cyan">scalable</span> digital products, modern web applications, and <span class="highlight-cyan">AI-powered</span> solutions. I enjoy understanding business challenges and turning them into reliable, <span class="highlight-cyan">maintainable</span> technical solutions.<br /><br />Languages: Spanish (native) · English (professional, B2+)',
+        'Software engineer and founder of FreeAgents. I focus on <span class="highlight-cyan">web application and API security</span>: reviewing, fixing and protecting, while still building custom web, mobile and <span class="highlight-cyan">AI-powered</span> products that are easy to maintain.<br /><br />Currently studying a cybersecurity specialization (2026). Languages: Spanish (native) · English (professional, B2+)',
       highlights: [
-        { value: "4+", label: "Years of Experience" },
-        { value: "50+", label: "Projects Delivered" },
-        { value: "1,200+", label: "Businesses Impacted" },
+        { value: "4+", label: "Years of experience" },
+        { value: "5th", label: "DragonJarCon 2026 CTF" },
+        { value: "2026", label: "Cybersecurity specialization (in progress)" },
       ],
     },
     stack: {
-      title: "Tech Stack",
-      subtitle: "Technologies and tools I use to build modern, scalable applications.",
+      title: "Skills",
+      subtitle: "Security first, then the technologies I use to build modern, scalable applications.",
       categories: {
+        security: "Security",
         frontend: "Frontend",
         backend: "Backend",
         ecommerce: "E-commerce",
@@ -234,60 +241,70 @@ export const translations: Record<Locale, Translations> = {
     },
     projects: {
       title: "Projects",
-      subtitle: "Selected professional projects with real-world impact.",
-      badge: "Professional Project",
-      featuredBadge: "Featured Case Study",
+      subtitle: "Short cases: the problem, what I did and the result.",
+      badge: "Professional project",
+      featuredBadge: "Featured case",
+      labels: { problem: "Problem", did: "What I did", result: "Result" },
       links: {
-        demo: "Live Demo",
+        demo: "Live demo",
         github: "GitHub",
-        caseStudy: "Case Study",
+        caseStudy: "Case study",
       },
+      // TODO: confirm with Miguel which clients can be named; client names are anonymized for now.
+      // TODO: add testimonials and measurable results (with client permission) where `result` is missing.
       items: {
         expensetrack: {
           name: "ExpenseTrack",
-          subtitle: "Corporate Travel Expense Platform",
-          description:
-            "Full-stack expense management platform inspired by SAP Concur — one REST API powering web (Next.js), mobile (Flutter), and an admin panel. Employees submit expense reports, managers approve or reject them, and a real-time analytics dashboard tracks spending by category and status. Includes AI receipt scanning, 41 automated tests, and CI/CD across 3 repos.",
+          subtitle: "Corporate travel expense platform (own project)",
+          problem: "Managing travel expense reports, their approval and spend analysis in a single flow.",
+          did: "Built a REST API powering a web app (Next.js), a mobile app (Flutter) and an admin panel. Employees submit reports, managers approve or reject them, and a dashboard shows spend by category and status. Includes AI receipt scanning.",
+          result: "3 clients on 1 API, 41 automated tests and CI/CD across 3 repositories.",
           impact: "3 clients · 1 API · 41 tests",
           screenshots: {
-            login: "ExpenseTrack login screen",
+            login: "ExpenseTrack sign-in screen",
             dashboard: "ExpenseTrack analytics dashboard",
             admin: "ExpenseTrack admin panel",
           },
         },
         "kevin-jewelry": {
-          name: "Kevin Jewelry",
-          subtitle: "E-commerce & Internal Management Platform",
-          description:
-            "Full custom Shopify theme development and internal management platform (Sistema Monarch) for a jewelry retail client. Built advanced Liquid components, integrated Theme App Extensions, Storefront API and Admin API, and optimized load times and checkout flow.",
+          name: "Jewelry store",
+          subtitle: "E-commerce and internal management (private client)",
+          problem: "A jewelry retailer needed a tailored online store and a way to manage its internal operations.",
+          did: "Developed a custom Shopify theme and an internal management platform. Built Liquid components, integrated Theme App Extensions, the Storefront API and the Admin API, and optimized load times and the checkout flow.",
+          // TODO: measurable result (load time, conversion, sales) and testimonial, with client permission.
           impact: "Private client",
         },
         "magic-stars": {
-          name: "Magic Stars",
-          subtitle: "Logistics Platform",
-          description:
-            "Real-time logistics and order management platform replacing spreadsheet-based operations, handling 20+ messengers and 600+ daily orders across multiple companies.",
+          name: "Logistics platform",
+          subtitle: "Real-time order management (private client)",
+          problem: "Delivery operations were run on spreadsheets.",
+          did: "Designed and built from scratch a platform to coordinate orders and couriers in real time for several companies.",
+          result: "Coordinates 20+ couriers and 600+ daily orders.",
           impact: "600+ daily orders",
         },
         freeagentsdev: {
-          name: "Freeagentsdev",
-          subtitle: "Custom Software Studio",
-          description:
-            "Custom web applications, e-commerce platforms, and AI-powered solutions for SMBs and entrepreneurs, serving 100–500 active users per client.",
-          impact: "100–500 active users per client",
+          name: "FreeAgents Soluciones Digitales",
+          subtitle: "Custom software and application security (own project)",
+          problem: "Small businesses and entrepreneurs who need tailored software and more secure sites.",
+          did: "Founded the project and build web apps, e-commerce and AI-powered solutions, and now also review the security of sites and APIs.",
+          // TODO: confirm the active-users-per-client figure and add a testimonial.
+          result: "Apps in production with 100–500 active users per client.",
+          impact: "100–500 users per client",
         },
         umanizales: {
-          name: "Universidad de Manizales",
-          subtitle: "Mobility Platform",
-          description:
-            "University academic mobility and exchange management platform serving 300+ students and academic staff.",
+          name: "Academic mobility platform",
+          subtitle: "Exchange management (educational institution)",
+          problem: "A university needed to manage academic mobility and exchange programs.",
+          did: "Led the platform's frontend development and set quality and architecture standards.",
+          result: "Serves 300+ students and academic staff.",
           impact: "300+ users",
         },
         "porter-metrics": {
-          name: "Porter Metrics",
-          subtitle: "Admin Panel",
-          description:
-            "Led migration from Angular 12 to 16 improving stability and security compliance for a SaaS product used by 1,200+ businesses.",
+          name: "SaaS admin panel",
+          subtitle: "Angular 12 to 16 migration",
+          problem: "The admin panel of a SaaS product was running on an old version of Angular.",
+          did: "Took part in the panel's migration from Angular 12 to 16.",
+          result: "Better stability and security compliance for a product used by 1,200+ businesses.",
           impact: "1,200+ businesses",
         },
       },
@@ -296,36 +313,52 @@ export const translations: Record<Locale, Translations> = {
       title: "Experience",
       subtitle: "My professional journey building digital products.",
       current: "Current",
+      // TODO: confirm the roles at Magic Stars ("Software Engineer") and Universidad de Manizales ("Frontend Lead").
       items: {
         freeagentsdev: {
-          company: "Freeagentsdev",
-          role: "Lead Fullstack Engineer",
+          company: "FreeAgents Soluciones Digitales",
+          role: "Founder & software engineer, FreeAgents",
           impact:
-            "Founded and led a 4-developer software studio delivering custom web apps, e-commerce platforms and AI-powered solutions for SMBs with 100–500 active users per client.",
+            "Founded FreeAgents, a small custom development project for small businesses and entrepreneurs: web apps, e-commerce and AI-powered solutions. I now also offer security review and remediation for sites and APIs.",
+          period: "Jun 2025 – Present",
+          duration: "1 yr 6 mos",
+          location: "Manizales · Hybrid",
         },
         "magic-stars": {
           company: "Magic Stars",
-          role: "Lead Software Engineer",
+          role: "Software Engineer",
           impact:
             "Designed and built a logistics platform from scratch replacing spreadsheet-based operations — enabling real-time coordination of 20+ messengers and 600+ daily orders across multiple companies.",
+          period: "Jul 2025 – Jan 2026",
+          duration: "7 mos",
+          location: "Manizales · Hybrid",
         },
         sinapsis: {
           company: "SINAPSIS",
           role: "Fullstack Engineer",
           impact:
             "Built scalable web apps and backend services using Next.js, React, Node.js (NestJS), and TypeScript; implemented automated test suites (unit + integration) with Jest and React Testing Library; automated CI/CD pipelines with Azure DevOps in an Agile Scrum environment.",
+          period: "Dec 2024 – Mar 2025",
+          duration: "4 mos",
+          location: "Manizales · Remote",
         },
         umanizales: {
           company: "Universidad de Manizales",
           role: "Frontend Lead",
           impact:
             "Led frontend development of a university mobility platform serving 300+ students, managing a team of 2 interns and driving architecture decisions and code quality standards.",
+          period: "Sep 2024 – Dec 2024",
+          duration: "4 mos",
+          location: "Manizales · Hybrid",
         },
         "porter-metrics": {
           company: "Porter Metrics",
           role: "Junior Frontend Developer",
           impact:
             "Contributed to the Angular 12 → 16 migration of the admin panel, improving stability, security compliance and maintainability for a SaaS product used by 1,200+ business clients.",
+          period: "Jun 2023 – Jun 2024",
+          duration: "1 yr 1 mo",
+          location: "Manizales · Hybrid",
         },
       },
     },
@@ -478,17 +511,18 @@ export const translations: Record<Locale, Translations> = {
     about: {
       title: "Sobre mí",
       textHtml:
-        'Ingeniero de Software enfocado en construir productos digitales <span class="highlight-cyan">escalables</span>, aplicaciones web modernas y soluciones <span class="highlight-cyan">potenciadas por IA</span>. Disfruto entender los desafíos del negocio y convertirlos en soluciones técnicas confiables y <span class="highlight-cyan">mantenibles</span>.<br /><br />Idiomas: Español (nativo) · Inglés (profesional, B2+)',
+        'Ingeniero de software y fundador de FreeAgents. Me enfoco en la <span class="highlight-cyan">seguridad de aplicaciones web y APIs</span>: revisar, corregir y proteger, sin dejar el desarrollo a la medida de productos web, móviles y con <span class="highlight-cyan">IA</span> que sean fáciles de mantener.<br /><br />Cursando una especialización en ciberseguridad (2026). Idiomas: Español (nativo) · Inglés (profesional, B2+)',
       highlights: [
-        { value: "4+", label: "Años de Experiencia" },
-        { value: "50+", label: "Proyectos Entregados" },
-        { value: "1,200+", label: "Negocios Impactados" },
+        { value: "4+", label: "Años de experiencia" },
+        { value: "5.º", label: "CTF DragonJarCon 2026" },
+        { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
       ],
     },
     stack: {
-      title: "Stack Tecnológico",
-      subtitle: "Tecnologías y herramientas que uso para construir aplicaciones modernas y escalables.",
+      title: "Habilidades",
+      subtitle: "Primero seguridad, luego las tecnologías que uso para construir aplicaciones modernas y escalables.",
       categories: {
+        security: "Seguridad",
         frontend: "Frontend",
         backend: "Backend",
         ecommerce: "E-commerce",
@@ -500,61 +534,71 @@ export const translations: Record<Locale, Translations> = {
     },
     projects: {
       title: "Proyectos",
-      subtitle: "Proyectos profesionales seleccionados con impacto real.",
-      badge: "Proyecto Profesional",
-      featuredBadge: "Case Study Destacado",
+      subtitle: "Casos cortos: el problema, lo que hice y el resultado.",
+      badge: "Proyecto profesional",
+      featuredBadge: "Caso destacado",
+      labels: { problem: "Problema", did: "Qué hice", result: "Resultado" },
       links: {
         demo: "Demo en vivo",
         github: "GitHub",
-        caseStudy: "Case Study",
+        caseStudy: "Caso de estudio",
       },
+      // TODO: confirmar con Miguel qué clientes se pueden nombrar; por ahora los nombres de clientes están anonimizados.
+      // TODO: agregar testimonios y resultados medibles (con permiso del cliente) donde falta `result`.
       items: {
         expensetrack: {
           name: "ExpenseTrack",
-          subtitle: "Plataforma de Gastos Corporativos de Viaje",
-          description:
-            "Plataforma full-stack de gestión de gastos inspirada en SAP Concur — una API REST que alimenta web (Next.js), mobile (Flutter) y panel admin. Los empleados envían reportes de gastos, los managers los aprueban o rechazan, y un dashboard analítico en tiempo real muestra el gasto por categoría y estado. Incluye escaneo de recibos con IA, 41 tests automatizados y CI/CD en 3 repos.",
+          subtitle: "Plataforma de gastos de viaje corporativos (proyecto propio)",
+          problem: "Gestionar en un solo flujo los reportes de gastos de viaje, su aprobación y el análisis del gasto.",
+          did: "Construí una API REST que alimenta una app web (Next.js), una app móvil (Flutter) y un panel de administración. Los empleados envían reportes, los managers aprueban o rechazan, y un dashboard muestra el gasto por categoría y estado. Incluye escaneo de recibos con IA.",
+          result: "3 clientes sobre 1 API, 41 pruebas automatizadas y CI/CD en 3 repositorios.",
           impact: "3 clientes · 1 API · 41 tests",
           screenshots: {
-            login: "Pantalla de login de ExpenseTrack",
+            login: "Pantalla de inicio de sesión de ExpenseTrack",
             dashboard: "Dashboard analítico de ExpenseTrack",
             admin: "Panel de administración de ExpenseTrack",
           },
         },
         "kevin-jewelry": {
-          name: "Kevin Jewelry",
-          subtitle: "E-commerce y Plataforma de Gestión Interna",
-          description:
-            "Desarrollo completo de tema Shopify personalizado y plataforma de gestión interna (Sistema Monarch) para un cliente de joyería retail. Construí componentes avanzados en Liquid, integré Theme App Extensions, Storefront API y Admin API, y optimicé tiempos de carga y el flujo de checkout.",
+          name: "Tienda de joyería",
+          subtitle: "E-commerce y gestión interna (cliente privado)",
+          problem: "Una joyería necesitaba una tienda en línea a su medida y una forma de gestionar su operación interna.",
+          did: "Desarrollé un tema Shopify personalizado y una plataforma de gestión interna. Construí componentes en Liquid, integré Theme App Extensions, Storefront API y Admin API, y optimicé los tiempos de carga y el flujo de pago.",
+          // TODO: resultado medible (carga, conversión, ventas) y testimonio, con permiso del cliente.
           impact: "Cliente privado",
         },
         "magic-stars": {
-          name: "Magic Stars",
-          subtitle: "Plataforma Logística",
-          description:
-            "Plataforma de logística y gestión de pedidos en tiempo real que reemplazó operaciones basadas en hojas de cálculo, manejando 20+ mensajeros y 600+ pedidos diarios en múltiples empresas.",
-          impact: "600+ daily orders",
+          name: "Plataforma logística",
+          subtitle: "Gestión de pedidos en tiempo real (cliente privado)",
+          problem: "La operación de entregas se llevaba en hojas de cálculo.",
+          did: "Diseñé y construí desde cero una plataforma para coordinar pedidos y mensajeros en tiempo real para varias empresas.",
+          result: "Coordina 20+ mensajeros y 600+ pedidos diarios.",
+          impact: "600+ pedidos diarios",
         },
         freeagentsdev: {
-          name: "Freeagentsdev",
-          subtitle: "Estudio de Software a Medida",
-          description:
-            "Aplicaciones web personalizadas, plataformas e-commerce y soluciones con IA para PyMEs y emprendedores, sirviendo 100–500 usuarios activos por cliente.",
-          impact: "100–500 active users per client",
+          name: "FreeAgents Soluciones Digitales",
+          subtitle: "Software a la medida y seguridad de aplicaciones (proyecto propio)",
+          problem: "Pymes y emprendedores que necesitan software a su medida y sitios más seguros.",
+          did: "Fundé el proyecto y desarrollo aplicaciones web, e-commerce y soluciones con IA, y ahora también reviso la seguridad de sitios y APIs.",
+          // TODO: confirmar la cifra de usuarios activos por cliente y agregar un testimonio.
+          result: "Aplicaciones en producción con 100–500 usuarios activos por cliente.",
+          impact: "100–500 usuarios por cliente",
         },
         umanizales: {
-          name: "Universidad de Manizales",
-          subtitle: "Plataforma de Movilidad",
-          description:
-            "Plataforma de gestión de movilidad académica e intercambios universitarios que sirve a 300+ estudiantes y personal académico.",
-          impact: "300+ users",
+          name: "Plataforma de movilidad académica",
+          subtitle: "Gestión de intercambios (institución educativa)",
+          problem: "Una universidad necesitaba gestionar la movilidad y los intercambios académicos.",
+          did: "Lideré el desarrollo frontend de la plataforma y definí estándares de calidad y arquitectura.",
+          result: "Atiende a 300+ estudiantes y personal académico.",
+          impact: "300+ usuarios",
         },
         "porter-metrics": {
-          name: "Porter Metrics",
-          subtitle: "Panel Administrativo",
-          description:
-            "Lideré la migración de Angular 12 a 16 mejorando estabilidad y cumplimiento de seguridad para un producto SaaS usado por 1,200+ negocios.",
-          impact: "1,200+ businesses",
+          name: "Panel administrativo SaaS",
+          subtitle: "Migración de Angular 12 a 16",
+          problem: "El panel de administración de un producto SaaS corría en una versión antigua de Angular.",
+          did: "Participé en la migración de Angular 12 a 16 del panel.",
+          result: "Mejor estabilidad y cumplimiento de seguridad en un producto usado por 1,200+ negocios.",
+          impact: "1,200+ negocios",
         },
       },
     },
@@ -562,36 +606,52 @@ export const translations: Record<Locale, Translations> = {
       title: "Experiencia",
       subtitle: "Mi trayectoria profesional construyendo productos digitales.",
       current: "Actual",
+      // TODO: confirmar los cargos de Magic Stars ("Ingeniero de software") y Universidad de Manizales ("Líder frontend").
       items: {
         freeagentsdev: {
-          company: "Freeagentsdev",
-          role: "Lead Fullstack Engineer",
+          company: "FreeAgents Soluciones Digitales",
+          role: "Fundador e ingeniero de software, FreeAgents",
           impact:
-            "Fundé y lideré un estudio de software de 4 desarrolladores entregando aplicaciones web, e-commerce y soluciones con IA para pymes con 100–500 usuarios activos por cliente.",
+            "Fundé FreeAgents, un proyecto pequeño de desarrollo a la medida para pymes y emprendedores: aplicaciones web, e-commerce y soluciones con IA. Ahora sumo revisión y corrección de seguridad de sitios y APIs.",
+          period: "Jun 2025 – Actualidad",
+          duration: "1 año 6 meses",
+          location: "Manizales · Híbrido",
         },
         "magic-stars": {
           company: "Magic Stars",
-          role: "Lead Software Engineer",
+          role: "Ingeniero de software",
           impact:
             "Diseñé y construí una plataforma logística desde cero reemplazando operaciones manuales — coordinando en tiempo real 20+ mensajeros y 600+ pedidos diarios entre múltiples empresas.",
+          period: "Jul 2025 – Ene 2026",
+          duration: "7 meses",
+          location: "Manizales · Híbrido",
         },
         sinapsis: {
           company: "SINAPSIS",
-          role: "Fullstack Engineer",
+          role: "Ingeniero fullstack",
           impact:
-            "Construí aplicaciones web escalables y servicios backend con Next.js, React, Node.js (NestJS) y TypeScript; implementé suites de pruebas automatizadas (unitarias + integración) con Jest y React Testing Library; automatizé pipelines CI/CD con Azure DevOps en un entorno Agile Scrum.",
+            "Construí aplicaciones web escalables y servicios backend con Next.js, React, Node.js (NestJS) y TypeScript; implementé suites de pruebas automatizadas (unitarias + integración) con Jest y React Testing Library; automaticé pipelines CI/CD con Azure DevOps en un entorno Agile Scrum.",
+          period: "Dic 2024 – Mar 2025",
+          duration: "4 meses",
+          location: "Manizales · Remoto",
         },
         umanizales: {
           company: "Universidad de Manizales",
-          role: "Frontend Lead",
+          role: "Líder frontend",
           impact:
             "Lideré el frontend de una plataforma universitaria de movilidad para 300+ estudiantes, gestionando 2 practicantes y definiendo decisiones de arquitectura y estándares de calidad.",
+          period: "Sep 2024 – Dic 2024",
+          duration: "4 meses",
+          location: "Manizales · Híbrido",
         },
         "porter-metrics": {
           company: "Porter Metrics",
-          role: "Junior Frontend Developer",
+          role: "Desarrollador frontend junior",
           impact:
             "Contribuí a la migración de Angular 12 → 16 del panel administrativo, mejorando estabilidad, seguridad y mantenibilidad de un producto SaaS usado por 1,200+ empresas clientes.",
+          period: "Jun 2023 – Jun 2024",
+          duration: "1 año 1 mes",
+          location: "Manizales · Híbrido",
         },
       },
     },

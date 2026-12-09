@@ -22,6 +22,7 @@ function item(name: string, category: string): TechItem {
 }
 
 export const stackCategories = [
+  { id: "security", labelKey: "stack.categories.security" },
   { id: "frontend", labelKey: "stack.categories.frontend" },
   { id: "backend", labelKey: "stack.categories.backend" },
   { id: "ecommerce", labelKey: "stack.categories.ecommerce" },
@@ -32,6 +33,13 @@ export const stackCategories = [
 ];
 
 export const stackItems: TechItem[] = [
+  // Security (first)
+  // TODO: confirmar con Miguel que estas herramientas/estándares reflejan lo que realmente usa.
+  item("OWASP Top 10", "security"),
+  item("Burp Suite", "security"),
+  item("OWASP ZAP", "security"),
+  item("Nmap", "security"),
+  item("Wireshark", "security"),
   // Frontend
   item("Next.js", "frontend"),
   item("React", "frontend"),

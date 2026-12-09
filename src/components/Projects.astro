@@ -67,14 +67,29 @@ const t = translations[locale];
                   {data.subtitle}
                 </p>
 
-                <p
+                <dl
                   class:list={[
-                    "project-desc mt-4 flex-1 text-sm text-muted",
+                    "project-desc mt-4 flex-1 space-y-3 text-sm text-muted",
                     isFeatured && "project-desc-featured",
                   ]}
                 >
-                  {data.description}
-                </p>
+                  <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-secondary">{t.projects.labels.problem}</dt>
+                    <dd class="mt-0.5">{data.problem}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-secondary">{t.projects.labels.did}</dt>
+                    <dd class="mt-0.5">{data.did}</dd>
+                  </div>
+                  {
+                    data.result && (
+                      <div>
+                        <dt class="text-xs font-semibold uppercase tracking-wide text-secondary">{t.projects.labels.result}</dt>
+                        <dd class="mt-0.5">{data.result}</dd>
+                      </div>
+                    )
+                  }
+                </dl>
 
                 {
                   project.screenshots && project.screenshots.length > 0 && (

@@ -50,7 +50,7 @@ const t = translations[locale];
       {
         stackItems.map((tech) => (
           <div
-            class={`stack-card glass-card stack-grid-item reveal-item group flex flex-col items-center gap-3 p-4 sm:p-5 ${tech.category === "frontend" ? "" : "hidden-tab"}`}
+            class={`stack-card glass-card stack-grid-item reveal-item group flex flex-col items-center gap-3 p-4 sm:p-5 ${tech.category === stackCategories[0].id ? "" : "hidden-tab"}`}
             data-category={tech.category}
           >
             {

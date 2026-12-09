@@ -31,7 +31,7 @@ const t = translations[locale];
             >
               <p
                 class="stat-number text-4xl font-extrabold"
-                data-counter={item.value}
+                data-counter={/^\d{1,3}\+$/.test(item.value) ? item.value : undefined}
               >
                 {item.value}
               </p>

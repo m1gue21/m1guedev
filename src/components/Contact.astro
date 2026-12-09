@@ -42,7 +42,7 @@ const t = translations[locale];
       <a
         href={`mailto:${site.email}`}
         class="contact-btn contact-btn-email glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
-        aria-label={`Email: ${site.email}`}
+        aria-label={`${locale === "es" ? "Correo" : "Email"}: ${site.email}`}
       >
         <img
           src="https://cdn.simpleicons.org/gmail/EA4335"
@@ -60,7 +60,7 @@ const t = translations[locale];
         target="_blank"
         rel="noopener noreferrer"
         class="contact-btn contact-btn-linkedin glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
-        aria-label="LinkedIn profile (opens in new tab)"
+        aria-label={locale === "es" ? "Perfil de LinkedIn (se abre en una pestaña nueva)" : "LinkedIn profile (opens in new tab)"}
       >
         <img
           src="/icons/linkedin.svg"
@@ -96,7 +96,7 @@ const t = translations[locale];
         target="_blank"
         rel="noopener noreferrer"
         class="contact-btn contact-btn-github glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
-        aria-label="GitHub profile (opens in new tab)"
+        aria-label={locale === "es" ? "Perfil de GitHub (se abre en una pestaña nueva)" : "GitHub profile (opens in new tab)"}
       >
         <img
           src="https://cdn.simpleicons.org/github/ffffff"
