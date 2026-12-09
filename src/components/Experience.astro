@@ -1,9 +1,13 @@
 ---
 import { experience } from "../data/experience";
 import { getTechIcon, getTechIconSrc, hexToRgba } from "../utils/icons";
-import { translations } from "../i18n/translations";
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
 
-const t = translations.en;
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = translations[locale];
 ---
 
 <section id="experience" class="section-padding relative bg-bg-secondary">
@@ -13,8 +17,8 @@ const t = translations.en;
 
   <div class="container-main relative">
     <div class="reveal">
-      <h2 class="section-heading" data-i18n="experience.title">{t.experience.title}</h2>
-      <p class="mt-6 max-w-2xl text-muted" data-i18n="experience.subtitle">
+      <h2 class="section-heading">{t.experience.title}</h2>
+      <p class="mt-6 max-w-2xl text-muted">
         {t.experience.subtitle}
       </p>
     </div>
@@ -53,7 +57,6 @@ const t = translations.en;
                       <div class="flex flex-wrap items-center gap-3">
                         <h3
                           class="text-lg font-bold text-white"
-                          data-i18n={`experience.items.${item.id}.company`}
                         >
                           {data.company}
                         </h3>
@@ -61,7 +64,7 @@ const t = translations.en;
                           item.isCurrent && (
                             <span class="exp-current-badge">
                               <span class="status-dot h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                              <span data-i18n="experience.current">{t.experience.current}</span>
+                              <span>{t.experience.current}</span>
                             </span>
                           )
                         }
@@ -72,7 +75,6 @@ const t = translations.en;
                     <!-- Role -->
                     <p
                       class="exp-role mt-2 text-sm font-medium"
-                      data-i18n={`experience.items.${item.id}.role`}
                     >
                       {data.role}
                     </p>
@@ -101,7 +103,6 @@ const t = translations.en;
                     <!-- Impact -->
                     <p
                       class="text-sm leading-relaxed text-muted"
-                      data-i18n={`experience.items.${item.id}.impact`}
                     >
                       {data.impact}
                     </p>

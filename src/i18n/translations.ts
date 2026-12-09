@@ -433,14 +433,9 @@ export const translations: Record<Locale, Translations> = {
   },
 };
 
-export const DEFAULT_LOCALE: Locale = "en";
-export const STORAGE_KEY = "portfolio-locale";
+export const DEFAULT_LOCALE: Locale = "es";
 
-export function getNestedValue(obj: unknown, path: string): unknown {
-  return path.split(".").reduce<unknown>((current, key) => {
-    if (current && typeof current === "object" && key in (current as object)) {
-      return (current as Record<string, unknown>)[key];
-    }
-    return undefined;
-  }, obj);
+/** Rutas: español en `/` (por defecto), inglés en `/en/`. */
+export function localePath(locale: Locale): string {
+  return locale === "es" ? "/" : "/en/";
 }

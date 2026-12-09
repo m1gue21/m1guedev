@@ -1,16 +1,18 @@
+---
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const roles = translations[locale].hero.roles;
+---
+
 <p class="typewriter-wrap text-[22px] font-medium md:text-[28px]">
-  <span id="typewriter-text" class="typewriter-text"></span
+  <span id="typewriter-text" class="typewriter-text" data-roles={JSON.stringify(roles)}>{roles[0]}</span
   ><span class="typewriter-cursor text-primary">|</span>
 </p>
 
 <script>
-  import {
-    translations,
-    DEFAULT_LOCALE,
-    STORAGE_KEY,
-    type Locale,
-  } from "../i18n/translations";
-
   let roleIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
@@ -22,13 +24,13 @@
   const PAUSE_END = 30;
   const PAUSE_START = 12;
 
-  function getLocale(): Locale {
-    const stored = localStorage.getItem(STORAGE_KEY) as Locale | null;
-    return stored === "es" ? "es" : DEFAULT_LOCALE;
-  }
-
   function getRoles(): string[] {
-    return translations[getLocale()].hero.roles;
+    const el = document.getElementById("typewriter-text");
+    try {
+      return JSON.parse(el?.dataset.roles ?? "[]");
+    } catch {
+      return [];
+    }
   }
 
   function reset() {
@@ -74,5 +76,4 @@
   }
 
   start();
-  window.addEventListener("localechange", start);
 </script>

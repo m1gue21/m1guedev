@@ -1,108 +1,7 @@
-import {
-  DEFAULT_LOCALE,
-  STORAGE_KEY,
-  translations,
-  type Locale,
-  getNestedValue,
-} from "../i18n/translations";
-
-let currentLocale: Locale = DEFAULT_LOCALE;
 let countersInitialized = false;
-let i18nInitialized = false;
 let revealInitialized = false;
 let navSpyInitialized = false;
 let mobileMenuInitialized = false;
-
-function getLocale(): Locale {
-  const stored = localStorage.getItem(STORAGE_KEY) as Locale | null;
-  return stored === "en" || stored === "es" ? stored : DEFAULT_LOCALE;
-}
-
-function getValue(key: string): string {
-  const value = getNestedValue(translations[currentLocale], key);
-  return typeof value === "string" ? value : "";
-}
-
-function updateMeta() {
-  const t = translations[currentLocale].meta;
-  document.title = t.title;
-  document.querySelector('meta[name="description"]')?.setAttribute("content", t.description);
-  document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.title);
-  document.querySelector('meta[property="og:description"]')?.setAttribute("content", t.description);
-  document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", t.title);
-  document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", t.description);
-  document.documentElement.lang = currentLocale;
-  document.querySelector('meta[property="og:locale"]')?.setAttribute(
-    "content",
-    currentLocale === "es" ? "es_CO" : "en_US"
-  );
-}
-
-function updateLangToggle() {
-  document.querySelectorAll<HTMLButtonElement>("[data-lang-btn]").forEach((btn) => {
-    const lang = btn.dataset.langBtn as Locale;
-    const isActive = lang === currentLocale;
-    btn.classList.toggle("bg-primary/20", isActive);
-    btn.classList.toggle("text-secondary", isActive);
-    btn.classList.toggle("text-muted", !isActive);
-    btn.setAttribute("aria-pressed", String(isActive));
-  });
-}
-
-function applyTranslations() {
-  document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
-    const key = el.dataset.i18n;
-    if (!key) return;
-    const value = getValue(key);
-    if (value) el.textContent = value;
-  });
-
-  document.querySelectorAll<HTMLElement>("[data-i18n-html]").forEach((el) => {
-    const key = el.dataset.i18nHtml;
-    if (!key) return;
-    const value = getValue(key);
-    if (value) el.innerHTML = value;
-  });
-
-  document.querySelectorAll<HTMLElement>("[data-i18n-highlight-label]").forEach((el) => {
-    const index = el.dataset.i18nHighlightLabel;
-    if (index === undefined) return;
-    const label = translations[currentLocale].about.highlights[Number(index)]?.label;
-    if (label) el.textContent = label;
-  });
-
-  document.querySelectorAll<HTMLElement>("[data-i18n-hero-stat-label]").forEach((el) => {
-    const index = el.dataset.i18nHeroStatLabel;
-    if (index === undefined) return;
-    const label = translations[currentLocale].hero.stats[Number(index)]?.label;
-    if (label) el.textContent = label;
-  });
-
-  updateLangToggle();
-  updateMeta();
-  window.dispatchEvent(new CustomEvent("localechange", { detail: { locale: currentLocale } }));
-}
-
-function setLocale(locale: Locale) {
-  currentLocale = locale;
-  localStorage.setItem(STORAGE_KEY, locale);
-  applyTranslations();
-}
-
-function initI18n() {
-  currentLocale = getLocale();
-  applyTranslations();
-
-  if (i18nInitialized) return;
-  i18nInitialized = true;
-
-  document.querySelectorAll<HTMLButtonElement>("[data-lang-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const lang = btn.dataset.langBtn as Locale;
-      if (lang && lang !== currentLocale) setLocale(lang);
-    });
-  });
-}
 
 function animateCounter(el: HTMLElement) {
   const target = el.dataset.counter;
@@ -273,7 +172,6 @@ function initMobileMenu() {
 }
 
 export function initApp() {
-  initI18n();
   initCounters();
   initScrollReveal();
   initNavSpy();

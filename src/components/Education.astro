@@ -1,8 +1,12 @@
 ---
 import { education } from "../data/education";
-import { translations } from "../i18n/translations";
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
 
-const t = translations.en;
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = translations[locale];
 ---
 
 <section id="education" class="section-padding relative">
@@ -12,8 +16,8 @@ const t = translations.en;
 
   <div class="container-main relative">
     <div class="reveal">
-      <h2 class="section-heading" data-i18n="education.title">{t.education.title}</h2>
-      <p class="mt-6 max-w-2xl text-muted" data-i18n="education.subtitle">
+      <h2 class="section-heading">{t.education.title}</h2>
+      <p class="mt-6 max-w-2xl text-muted">
         {t.education.subtitle}
       </p>
     </div>
@@ -30,14 +34,13 @@ const t = translations.en;
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <h3
                   class="text-lg font-bold text-white"
-                  data-i18n={`education.items.${item.id}.degree`}
                 >
                   {data.degree}
                 </h3>
                 {
                   item.inProgress && (
                     <span class="edu-progress-badge">
-                      <span data-i18n="education.inProgress">{t.education.inProgress}</span>
+                      <span>{t.education.inProgress}</span>
                     </span>
                   )
                 }
@@ -45,7 +48,6 @@ const t = translations.en;
 
               <p
                 class="mt-2 text-sm font-medium text-secondary"
-                data-i18n={`education.items.${item.id}.institution`}
               >
                 {data.institution}
               </p>
@@ -54,7 +56,6 @@ const t = translations.en;
                 data.period && (
                   <p
                     class="mt-2 text-xs text-muted"
-                    data-i18n={`education.items.${item.id}.period`}
                   >
                     {data.period}
                   </p>
@@ -65,7 +66,6 @@ const t = translations.en;
                 data.description && (
                   <p
                     class="mt-4 flex-1 text-sm leading-relaxed text-muted"
-                    data-i18n={`education.items.${item.id}.description`}
                   >
                     {data.description}
                   </p>

@@ -1,16 +1,20 @@
 ---
 import { projects } from "../data/projects";
 import { getTechIcon, getTechIconSrc, hexToRgba } from "../utils/icons";
-import { translations } from "../i18n/translations";
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
 
-const t = translations.en;
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = translations[locale];
 ---
 
 <section id="projects" class="section-padding bg-bg-secondary">
   <div class="container-main">
     <div class="reveal">
-      <h2 class="section-heading" data-i18n="projects.title">{t.projects.title}</h2>
-      <p class="mt-6 max-w-2xl text-muted" data-i18n="projects.subtitle">
+      <h2 class="section-heading">{t.projects.title}</h2>
+      <p class="mt-6 max-w-2xl text-muted">
         {t.projects.subtitle}
       </p>
     </div>
@@ -37,7 +41,6 @@ const t = translations.en;
                     "absolute right-5 top-5 text-right text-lg font-extrabold leading-tight text-gradient sm:text-xl",
                     isFeatured ? "max-w-[180px]" : "max-w-[120px]",
                   ]}
-                  data-i18n={`projects.items.${project.id}.impact`}
                 >
                   {data.impact}
                 </p>
@@ -49,20 +52,17 @@ const t = translations.en;
                       ? "bg-violet-500/15 text-violet-300 ring-violet-500/30"
                       : "bg-secondary/15 text-secondary ring-secondary/30",
                   ]}
-                  data-i18n={isFeatured ? "projects.featuredBadge" : "projects.badge"}
                 >
                   {isFeatured ? t.projects.featuredBadge : t.projects.badge}
                 </span>
 
                 <h3
                   class="text-xl font-bold text-white md:text-2xl"
-                  data-i18n={`projects.items.${project.id}.name`}
                 >
                   {data.name}
                 </h3>
                 <p
                   class="badge-text mt-1 text-text-muted"
-                  data-i18n={`projects.items.${project.id}.subtitle`}
                 >
                   {data.subtitle}
                 </p>
@@ -72,7 +72,6 @@ const t = translations.en;
                     "project-desc mt-4 flex-1 text-sm text-muted",
                     isFeatured && "project-desc-featured",
                   ]}
-                  data-i18n={`projects.items.${project.id}.description`}
                 >
                   {data.description}
                 </p>
@@ -108,7 +107,7 @@ const t = translations.en;
                             class="project-link project-link-demo inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            <span data-i18n="projects.links.demo">{t.projects.links.demo}</span>
+                            <span>{t.projects.links.demo}</span>
                           </a>
                         )
                       }
@@ -121,7 +120,7 @@ const t = translations.en;
                             class="project-link project-link-github inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
                           >
                             <img src="https://cdn.simpleicons.org/github/ffffff" alt="" width="16" height="16" class="h-4 w-4" />
-                            <span data-i18n="projects.links.github">{t.projects.links.github}</span>
+                            <span>{t.projects.links.github}</span>
                           </a>
                         )
                       }
@@ -134,7 +133,7 @@ const t = translations.en;
                             class="project-link project-link-case-study inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                            <span data-i18n="projects.links.caseStudy">{t.projects.links.caseStudy}</span>
+                            <span>{t.projects.links.caseStudy}</span>
                           </a>
                         )
                       }

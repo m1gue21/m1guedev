@@ -1,26 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Stack from "../components/Stack.astro";
-import Projects from "../components/Projects.astro";
-import Experience from "../components/Experience.astro";
-import Education from "../components/Education.astro";
-import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
+import Home from "../components/Home.astro";
 ---
 
-<Layout>
-  <Navbar />
-    <main id="main-content">
-    <Hero />
-    <About />
-    <Stack />
-    <Projects />
-    <Experience />
-    <Education />
-    <Contact />
-  </main>
-  <Footer />
+<Layout locale="es">
+  <Home locale="es" />
 </Layout>

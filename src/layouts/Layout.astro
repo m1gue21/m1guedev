@@ -1,28 +1,35 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/site";
+import { translations, DEFAULT_LOCALE, localePath, type Locale } from "../i18n/translations";
 
 interface Props {
-  title?: string;
-  description?: string;
+  locale?: Locale;
 }
 
-const { title, description } = Astro.props;
-const pageTitle = title ?? site.seo.title;
-const pageDescription = description ?? site.seo.description;
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const meta = translations[locale].meta;
+const pageTitle = meta.title;
+const pageDescription = meta.description;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(localePath(locale), Astro.site);
+const altES = new URL(localePath("es"), Astro.site);
+const altEN = new URL(localePath("en"), Astro.site);
 const ogImage = new URL(site.seo.ogImage, Astro.site).href;
+const skipLabel = locale === "es" ? "Saltar al contenido" : "Skip to content";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={pageDescription} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="es" href={altES} />
+    <link rel="alternate" hreflang="en" href={altEN} />
+    <link rel="alternate" hreflang="x-default" href={altES} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -34,8 +41,8 @@ const ogImage = new URL(site.seo.ogImage, Astro.site).href;
     <meta property="og:image:width" content={String(site.seo.ogImageWidth)} />
     <meta property="og:image:height" content={String(site.seo.ogImageHeight)} />
     <meta property="og:image:alt" content={site.seo.ogImageAlt} />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="es_CO" />
+    <meta property="og:locale" content={locale === "es" ? "es_CO" : "en_US"} />
+    <meta property="og:locale:alternate" content={locale === "es" ? "en_US" : "es_CO"} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -53,7 +60,7 @@ const ogImage = new URL(site.seo.ogImage, Astro.site).href;
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
     >
-      Skip to content
+      {skipLabel}
     </a>
     <slot />
     <script>

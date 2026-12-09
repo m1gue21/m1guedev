@@ -1,19 +1,22 @@
 ---
-import { translations } from "../i18n/translations";
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
 
-const t = translations.en;
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = translations[locale];
 ---
 
 <section id="about" class="section-padding bg-bg-secondary">
   <div class="container-main">
-    <h2 class="section-heading reveal" data-i18n="about.title">{t.about.title}</h2>
+    <h2 class="section-heading reveal">{t.about.title}</h2>
 
     <div class="mt-14 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
       <!-- Text left -->
       <div class="reveal" style="transition-delay: 100ms">
         <p
           class="text-lg leading-relaxed text-muted"
-          data-i18n-html="about.textHtml"
           set:html={t.about.textHtml}
         />
       </div>
@@ -34,7 +37,6 @@ const t = translations.en;
               </p>
               <p
                 class="mt-2 text-sm text-muted"
-                data-i18n-highlight-label={i}
               >
                 {item.label}
               </p>

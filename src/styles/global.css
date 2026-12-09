@@ -252,7 +252,8 @@ body {
   background: rgba(13, 25, 48, 0.6);
 }
 
-.lang-pill button {
+.lang-pill button,
+.lang-pill a {
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 11px;
