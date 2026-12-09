@@ -1,15 +1,16 @@
 export type Locale = "en" | "es";
 
 export interface Translations {
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; ogImageAlt: string };
   nav: { links: string[] };
   hero: {
     available: string;
+    role: string;
+    headline: string;
     subtitle: string;
-    roles: string[];
+    ctaSecurity: string;
     ctaProjects: string;
-    ctaContact: string;
-    stats: { value: string; label: string }[];
+    facts: { value: string; label: string }[];
   };
   about: {
     title: string;
@@ -65,6 +66,8 @@ export interface Translations {
     linkedin: string;
     github: string;
     whatsapp: string;
+    whatsappCta: string;
+    whatsappMessage: string;
     response: string;
   };
   footer: { copyright: string; builtWith: string };
@@ -73,23 +76,27 @@ export interface Translations {
 export const translations: Record<Locale, Translations> = {
   en: {
     meta: {
-      title: "Miguel Angel Gallego | Software Engineer & Fullstack Developer",
+      title: "Miguel Angel Gallego | Web & API Security · Software Engineer",
       description:
-        "Fullstack Software Engineer with 4+ years of experience building scalable web apps, mobile solutions, Shopify e-commerce themes, and AI-powered systems. Based in Manizales, Colombia. Open to remote work.",
+        "Software engineer specialized in web application and API security: I review, fix and protect. Custom development, remote work across Colombia and for international clients.",
+      ogImageAlt: "Miguel Angel Gallego — Web & API security, software engineer",
     },
     nav: {
       links: ["About", "Stack", "Projects", "Experience", "Education", "Contact"],
     },
     hero: {
-      available: "Available for remote work",
-      subtitle: "Building scalable digital products and AI-driven solutions",
-      roles: ["Software Engineer", "Fullstack Developer", "AI Solutions Builder"],
-      ctaProjects: "View Projects",
-      ctaContact: "Contact Me",
-      stats: [
-        { value: "4+", label: "Years" },
-        { value: "50+", label: "Projects" },
-        { value: "1,200+", label: "Businesses" },
+      available: "Remote work from Manizales · Serving all of Colombia",
+      role: "Founder & software engineer, FreeAgents",
+      headline:
+        "Software engineer specialized in web application and API security. I review, fix and protect.",
+      subtitle:
+        "I help SMBs, agencies and software houses in Colombia find and close security gaps in their sites and APIs, always with written authorization and scope.",
+      ctaSecurity: "Request a security review",
+      ctaProjects: "View projects",
+      facts: [
+        { value: "4+", label: "Years of experience" },
+        { value: "5th", label: "DragonJarCon 2026 CTF" },
+        { value: "ES · EN", label: "Spanish and English" },
       ],
     },
     about: {
@@ -239,11 +246,15 @@ export const translations: Record<Locale, Translations> = {
     },
     contact: {
       title: "Let's work together",
-      subtitle: "Open to remote opportunities and interesting projects",
+      subtitle:
+        "Security reviews, fixes and custom development. Remote work across Colombia and for international clients.",
       email: "Email",
       linkedin: "LinkedIn",
       github: "GitHub",
       whatsapp: "WhatsApp",
+      whatsappCta: "Request a security review on WhatsApp",
+      whatsappMessage:
+        "Hi Miguel, I saw your portfolio and I'm interested in a security review for my website/API. Can we talk about scope?",
       response: "Response within 24 hours",
     },
     footer: {
@@ -253,23 +264,27 @@ export const translations: Record<Locale, Translations> = {
   },
   es: {
     meta: {
-      title: "Miguel Angel Gallego | Ingeniero de Software & Desarrollador Fullstack",
+      title: "Miguel Ángel Gallego | Seguridad de aplicaciones web y APIs · Ingeniero de software",
       description:
-        "Ingeniero de Software Fullstack con más de 4 años de experiencia construyendo aplicaciones web escalables, soluciones móviles, temas e-commerce en Shopify y sistemas con IA. Basado en Manizales, Colombia. Abierto a trabajo remoto.",
+        "Ingeniero de software especializado en seguridad de aplicaciones web y APIs: reviso, corrijo y protejo. Desarrollo a la medida. Trabajo remoto para toda Colombia y clientes internacionales.",
+      ogImageAlt: "Miguel Ángel Gallego — Seguridad de aplicaciones web y APIs, ingeniero de software",
     },
     nav: {
       links: ["Sobre mí", "Stack", "Proyectos", "Experiencia", "Educación", "Contacto"],
     },
     hero: {
-      available: "Disponible para trabajo remoto",
-      subtitle: "Construyendo productos digitales escalables y soluciones con IA",
-      roles: ["Ingeniero de Software", "Desarrollador Fullstack", "Constructor de Soluciones IA"],
-      ctaProjects: "Ver Proyectos",
-      ctaContact: "Contáctame",
-      stats: [
-        { value: "4+", label: "Años" },
-        { value: "50+", label: "Proyectos" },
-        { value: "1,200+", label: "Negocios" },
+      available: "Trabajo remoto desde Manizales · Atiendo todo Colombia",
+      role: "Fundador e ingeniero de software, FreeAgents",
+      headline:
+        "Ingeniero de software especializado en seguridad de aplicaciones web y APIs. Reviso, corrijo y protejo.",
+      subtitle:
+        "Ayudo a pymes, agencias y software houses de Colombia a encontrar y cerrar fallos de seguridad en sus sitios y APIs, siempre con autorización y alcance por escrito.",
+      ctaSecurity: "Pedir revisión de seguridad",
+      ctaProjects: "Ver proyectos",
+      facts: [
+        { value: "4+", label: "Años de experiencia" },
+        { value: "5.º", label: "CTF DragonJarCon 2026" },
+        { value: "ES · EN", label: "Español e inglés" },
       ],
     },
     about: {
@@ -419,11 +434,15 @@ export const translations: Record<Locale, Translations> = {
     },
     contact: {
       title: "Trabajemos juntos",
-      subtitle: "Abierto a oportunidades remotas y proyectos interesantes",
+      subtitle:
+        "Revisión de seguridad, corrección y desarrollo a la medida. Trabajo remoto para toda Colombia y clientes internacionales.",
       email: "Email",
       linkedin: "LinkedIn",
       github: "GitHub",
       whatsapp: "WhatsApp",
+      whatsappCta: "Pedir revisión de seguridad por WhatsApp",
+      whatsappMessage:
+        "Hola Miguel, vi tu portafolio y me interesa una revisión de seguridad para mi sitio web/API. ¿Podemos hablar del alcance?",
       response: "Respuesta en menos de 24 horas",
     },
     footer: {

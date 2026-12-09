@@ -1,5 +1,5 @@
 ---
-import { site } from "../data/site";
+import { site, whatsappUrl } from "../data/site";
 import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
 
 interface Props {
@@ -27,7 +27,18 @@ const t = translations[locale];
       </p>
     </div>
 
-    <div class="reveal mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center lg:gap-6" style="transition-delay: 150ms">
+    <div class="reveal mt-10">
+      <a
+        href={whatsappUrl(t.contact.whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary inline-flex w-full justify-center sm:w-auto"
+      >
+        {t.contact.whatsappCta}
+      </a>
+    </div>
+
+    <div class="reveal mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center lg:gap-6" style="transition-delay: 150ms">
       <a
         href={`mailto:${site.email}`}
         class="contact-btn contact-btn-email glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
@@ -63,11 +74,11 @@ const t = translations[locale];
       </a>
 
       <a
-        href={site.whatsapp}
+        href={whatsappUrl(t.contact.whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
         class="contact-btn contact-btn-whatsapp glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
-        aria-label="WhatsApp +573004940576 (opens in new tab)"
+        aria-label={`${t.contact.whatsappCta} (${locale === "es" ? "se abre en una pestaña nueva" : "opens in a new tab"})`}
       >
         <img
           src="https://cdn.simpleicons.org/whatsapp/25D366"

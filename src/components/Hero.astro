@@ -1,7 +1,6 @@
 ---
-import { site } from "../data/site";
+import { site, whatsappUrl } from "../data/site";
 import ParticleMesh from "./ParticleMesh.astro";
-import Typewriter from "./Typewriter.astro";
 import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
 
 interface Props {
@@ -52,60 +51,48 @@ const t = translations[locale];
           </span>
         </div>
 
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-secondary">
+          {site.name} · {t.hero.role}
+        </p>
+
         <h1
-          class="text-[42px] font-extrabold leading-tight tracking-[-2px] text-white md:text-[56px] lg:text-[72px]"
+          class="text-[32px] font-extrabold leading-[1.15] tracking-[-1px] text-white md:text-[42px] lg:text-[48px]"
         >
-          {site.name}
+          {t.hero.headline}
         </h1>
 
-        <div class="mt-4 flex justify-center lg:justify-start">
-          <Typewriter locale={locale} />
-        </div>
-
-        <p
-          class="mx-auto mt-6 max-w-[480px] text-lg text-muted lg:mx-0"
-        >
+        <p class="mx-auto mt-6 max-w-[540px] text-lg text-muted lg:mx-0">
           {t.hero.subtitle}
         </p>
 
         <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
-          <a href="#projects" class="btn-primary w-full sm:w-auto">
-            {t.hero.ctaProjects}
+          <a
+            href={whatsappUrl(t.contact.whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary w-full sm:w-auto"
+          >
+            {t.hero.ctaSecurity}
+            <span class="sr-only">{locale === "es" ? " (se abre en una pestaña nueva)" : " (opens in a new tab)"}</span>
           </a>
-          <a href="#contact" class="btn-secondary w-full sm:w-auto">
-            {t.hero.ctaContact}
+          <a href="#projects" class="btn-secondary w-full sm:w-auto">
+            {t.hero.ctaProjects}
           </a>
         </div>
 
-        <!-- Stats row -->
-        <div class="mt-10 flex items-center justify-center lg:justify-start">
-          <div class="text-center lg:text-left">
-            <p class="text-2xl font-bold text-white" data-counter={t.hero.stats[0].value}>
-              {t.hero.stats[0].value}
-            </p>
-            <p class="text-xs uppercase tracking-wide text-muted">
-              {t.hero.stats[0].label}
-            </p>
-          </div>
-          <div class="mx-4 h-8 w-px bg-white/10 sm:mx-6"></div>
-          <div class="text-center lg:text-left">
-            <p class="text-2xl font-bold text-white" data-counter={t.hero.stats[1].value}>
-              {t.hero.stats[1].value}
-            </p>
-            <p class="text-xs uppercase tracking-wide text-muted">
-              {t.hero.stats[1].label}
-            </p>
-          </div>
-          <div class="mx-4 h-8 w-px bg-white/10 sm:mx-6"></div>
-          <div class="text-center lg:text-left">
-            <p class="text-2xl font-bold text-white" data-counter={t.hero.stats[2].value}>
-              {t.hero.stats[2].value}
-            </p>
-            <p class="text-xs uppercase tracking-wide text-muted">
-              {t.hero.stats[2].label}
-            </p>
-          </div>
-        </div>
+        <ul class="mt-10 flex items-center justify-center lg:justify-start">
+          {
+            t.hero.facts.map((fact, i) => (
+              <li class="flex items-center">
+                {i > 0 && <span class="mx-4 h-8 w-px bg-white/10 sm:mx-6" aria-hidden="true" />}
+                <div class="text-center lg:text-left">
+                  <p class="text-2xl font-bold text-white">{fact.value}</p>
+                  <p class="text-xs uppercase tracking-wide text-muted">{fact.label}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
       <!-- Photo column — desktop -->
@@ -134,9 +121,9 @@ const t = translations[locale];
 
   <!-- Scroll indicator -->
   <a
-    href="#about"
+    href="#security"
     class="scroll-indicator absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-muted"
-    aria-label="Scroll down"
+    aria-label={locale === "es" ? "Bajar a la siguiente sección" : "Scroll to next section"}
   >
     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
