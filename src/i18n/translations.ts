@@ -250,8 +250,7 @@ export const translations: Record<Locale, Translations> = {
         github: "GitHub",
         caseStudy: "Case study",
       },
-      // TODO: confirm with Miguel which clients can be named; client names are anonymized for now.
-      // TODO: add testimonials and measurable results (with client permission) where `result` is missing.
+            // TODO: add testimonials and measurable results (with client permission) where `result` is missing.
       items: {
         expensetrack: {
           name: "ExpenseTrack",
@@ -267,16 +266,16 @@ export const translations: Record<Locale, Translations> = {
           },
         },
         "kevin-jewelry": {
-          name: "Jewelry store",
-          subtitle: "E-commerce and internal management (private client)",
+          name: "Kevin Jewelry",
+          subtitle: "E-commerce & Internal Management Platform",
           problem: "A jewelry retailer needed a tailored online store and a way to manage its internal operations.",
           did: "Developed a custom Shopify theme and an internal management platform. Built Liquid components, integrated Theme App Extensions, the Storefront API and the Admin API, and optimized load times and the checkout flow.",
           // TODO: measurable result (load time, conversion, sales) and testimonial, with client permission.
           impact: "Private client",
         },
         "magic-stars": {
-          name: "Logistics platform",
-          subtitle: "Real-time order management (private client)",
+          name: "Magic Stars",
+          subtitle: "Logistics Platform",
           problem: "Delivery operations were run on spreadsheets.",
           did: "Designed and built from scratch a platform to coordinate orders and couriers in real time for several companies.",
           result: "Coordinates 20+ couriers and 600+ daily orders.",
@@ -292,16 +291,16 @@ export const translations: Record<Locale, Translations> = {
           impact: "100–500 users per client",
         },
         umanizales: {
-          name: "Academic mobility platform",
-          subtitle: "Exchange management (educational institution)",
+          name: "Universidad de Manizales",
+          subtitle: "Mobility Platform",
           problem: "A university needed to manage academic mobility and exchange programs.",
           did: "Led the platform's frontend development and set quality and architecture standards.",
           result: "Serves 300+ students and academic staff.",
           impact: "300+ users",
         },
         "porter-metrics": {
-          name: "SaaS admin panel",
-          subtitle: "Angular 12 to 16 migration",
+          name: "Porter Metrics",
+          subtitle: "Admin Panel (Angular 12 to 16 migration)",
           problem: "The admin panel of a SaaS product was running on an old version of Angular.",
           did: "Took part in the panel's migration from Angular 12 to 16.",
           result: "Better stability and security compliance for a product used by 1,200+ businesses.",
@@ -543,8 +542,7 @@ export const translations: Record<Locale, Translations> = {
         github: "GitHub",
         caseStudy: "Caso de estudio",
       },
-      // TODO: confirmar con Miguel qué clientes se pueden nombrar; por ahora los nombres de clientes están anonimizados.
-      // TODO: agregar testimonios y resultados medibles (con permiso del cliente) donde falta `result`.
+            // TODO: agregar testimonios y resultados medibles (con permiso del cliente) donde falta `result`.
       items: {
         expensetrack: {
           name: "ExpenseTrack",
@@ -560,16 +558,16 @@ export const translations: Record<Locale, Translations> = {
           },
         },
         "kevin-jewelry": {
-          name: "Tienda de joyería",
-          subtitle: "E-commerce y gestión interna (cliente privado)",
+          name: "Kevin Jewelry",
+          subtitle: "E-commerce y Plataforma de Gestión Interna",
           problem: "Una joyería necesitaba una tienda en línea a su medida y una forma de gestionar su operación interna.",
           did: "Desarrollé un tema Shopify personalizado y una plataforma de gestión interna. Construí componentes en Liquid, integré Theme App Extensions, Storefront API y Admin API, y optimicé los tiempos de carga y el flujo de pago.",
           // TODO: resultado medible (carga, conversión, ventas) y testimonio, con permiso del cliente.
           impact: "Cliente privado",
         },
         "magic-stars": {
-          name: "Plataforma logística",
-          subtitle: "Gestión de pedidos en tiempo real (cliente privado)",
+          name: "Magic Stars",
+          subtitle: "Plataforma Logística",
           problem: "La operación de entregas se llevaba en hojas de cálculo.",
           did: "Diseñé y construí desde cero una plataforma para coordinar pedidos y mensajeros en tiempo real para varias empresas.",
           result: "Coordina 20+ mensajeros y 600+ pedidos diarios.",
@@ -585,16 +583,16 @@ export const translations: Record<Locale, Translations> = {
           impact: "100–500 usuarios por cliente",
         },
         umanizales: {
-          name: "Plataforma de movilidad académica",
-          subtitle: "Gestión de intercambios (institución educativa)",
+          name: "Universidad de Manizales",
+          subtitle: "Plataforma de Movilidad",
           problem: "Una universidad necesitaba gestionar la movilidad y los intercambios académicos.",
           did: "Lideré el desarrollo frontend de la plataforma y definí estándares de calidad y arquitectura.",
           result: "Atiende a 300+ estudiantes y personal académico.",
           impact: "300+ usuarios",
         },
         "porter-metrics": {
-          name: "Panel administrativo SaaS",
-          subtitle: "Migración de Angular 12 a 16",
+          name: "Porter Metrics",
+          subtitle: "Panel Administrativo (migración Angular 12 a 16)",
           problem: "El panel de administración de un producto SaaS corría en una versión antigua de Angular.",
           did: "Participé en la migración de Angular 12 a 16 del panel.",
           result: "Mejor estabilidad y cumplimiento de seguridad en un producto usado por 1,200+ negocios.",
