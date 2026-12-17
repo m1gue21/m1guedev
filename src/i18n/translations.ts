@@ -30,6 +30,8 @@ export interface Translations {
     problemLabel: string;
     evidenceLabel: string;
     fixLabel: string;
+    codeLabel: string;
+    repoLabel: string;
     note: string;
     items: { title: string; problem: string; evidence: string; fix: string }[];
   };
@@ -190,7 +192,9 @@ export const translations: Record<Locale, Translations> = {
       problemLabel: "The problem",
       evidenceLabel: "Evidence",
       fixLabel: "The fix",
-      note: "The code and tests for each lab are available if you want to review them.",
+      codeLabel: "View code and tests",
+      repoLabel: "See all labs on GitHub",
+      note: "The code and tests for each lab are public on GitHub.",
       items: [
         {
           title: "Spoofed email: SPF, DKIM and DMARC",
@@ -522,7 +526,9 @@ export const translations: Record<Locale, Translations> = {
       problemLabel: "El problema",
       evidenceLabel: "Evidencia",
       fixLabel: "La corrección",
-      note: "El código y las pruebas de cada laboratorio están disponibles si los quieres revisar.",
+      codeLabel: "Ver código y pruebas",
+      repoLabel: "Ver todos los labs en GitHub",
+      note: "El código y las pruebas de cada laboratorio son públicos en GitHub.",
       items: [
         {
           title: "Correo suplantado: SPF, DKIM y DMARC",

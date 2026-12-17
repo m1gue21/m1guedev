@@ -6,6 +6,8 @@ interface Props {
 }
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const l = translations[locale].labs;
+const REPO = "https://github.com/m1gue21/labs";
+const folders = ["01-correo-dmarc", "02-servidor-cabeceras", "03-idor-api", "04-login-2fa", "05-subida-archivos"];
 ---
 
 <section id="labs" class="section-padding relative">
@@ -41,10 +43,21 @@ const l = translations[locale].labs;
                 <dd class="text-muted">{item.fix}</dd>
               </div>
             </dl>
+            <a
+              href={`${REPO}/tree/main/labs/${folders[i]}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-auto text-sm font-semibold text-secondary hover:underline"
+            >
+              {l.codeLabel} →
+            </a>
           </article>
         ))
       }
     </div>
-    <p class="reveal mt-8 text-sm text-muted">{l.note}</p>
+    <p class="reveal mt-8 text-sm text-muted">
+      {l.note}
+      <a href={REPO} target="_blank" rel="noopener noreferrer" class="font-semibold text-secondary hover:underline">{l.repoLabel} →</a>
+    </p>
   </div>
 </section>
