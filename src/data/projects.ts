@@ -59,6 +59,11 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "gameshop-panel",
+    accentBar: "from-fuchsia-500 to-violet-500",
+    stack: ["Angular", "TypeScript", "NgRx", "RxJS", "Angular Material", "Tailwind CSS", "Firebase Auth", "Firebase Hosting", "GitHub Actions"],
+  },
+  {
     id: "magic-stars",
     accentBar: "from-cyan-500 to-blue-500",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "Tailwind CSS"],

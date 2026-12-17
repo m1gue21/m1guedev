@@ -327,6 +327,14 @@ export const translations: Record<Locale, Translations> = {
           // TODO: measurable result (load time, conversion, sales) and testimonial, with client permission.
           impact: "Private client",
         },
+        "gameshop-panel": {
+          name: "Sales and admin panel for a digital game store",
+          subtitle: "Angular frontend for selling PS4 and PS5 game slots through advisors",
+          problem: "The business sells game access as slots on shared accounts, through advisors who sell over WhatsApp, and needed one system to manage games, accounts, slots, customers, advisors and payments.",
+          did: "Built the whole frontend with Angular 20, NgRx and Angular Material, with two roles (admin and advisor) and access checked per resource on every route. Connected it to another team's backend through per-module adapters, with a mock server while their endpoints did not exist yet. Built the advisor sales flow and payment confirmation, and the Firebase Auth sign-in, which is ready and waiting to be switched on in the backend.",
+          result: "First phase deployed in December 2026; the project is ongoing.",
+          impact: "13 merged PRs · 558 automated tests · 2 roles",
+        },
         "magic-stars": {
           name: "Magic Stars",
           subtitle: "Logistics Platform",
@@ -660,6 +668,14 @@ export const translations: Record<Locale, Translations> = {
           did: "Desarrollé un tema Shopify personalizado y una plataforma de gestión interna. Construí componentes en Liquid, integré Theme App Extensions, Storefront API y Admin API, y optimicé los tiempos de carga y el flujo de pago.",
           // TODO: resultado medible (carga, conversión, ventas) y testimonio, con permiso del cliente.
           impact: "Cliente privado",
+        },
+        "gameshop-panel": {
+          name: "Panel de ventas y administración para una tienda de juegos digitales",
+          subtitle: "Frontend en Angular para vender cupos de juegos de PS4 y PS5 por medio de asesores",
+          problem: "El negocio vende acceso a juegos en cupos de cuentas compartidas, con asesores que venden por WhatsApp, y necesitaba un solo sistema para administrar juegos, cuentas, cupos, clientes, asesores y pagos.",
+          did: "Construí todo el frontend con Angular 20, NgRx y Angular Material, con dos roles (administrador y asesor) y acceso por recurso en cada ruta. Lo conecté al backend de otro equipo con adaptadores por módulo y un servidor simulado mientras sus endpoints no existían. Implementé el flujo de venta del asesor y la confirmación de pagos, y el inicio de sesión con Firebase Auth, que está listo y a la espera de activarse en el backend.",
+          result: "Primera fase desplegada en diciembre de 2026; el proyecto sigue en curso.",
+          impact: "13 PRs fusionados · 558 pruebas automáticas · 2 roles",
         },
         "magic-stars": {
           name: "Magic Stars",
