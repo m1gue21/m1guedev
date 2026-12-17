@@ -88,7 +88,7 @@ function initNavSpy() {
   if (navSpyInitialized) return;
   navSpyInitialized = true;
 
-  const sections = ["security", "about", "stack", "projects", "experience", "contact"];
+  const sections = ["security", "labs", "about", "stack", "projects", "experience", "contact"];
   const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
 
   function update() {

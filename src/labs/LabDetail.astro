@@ -1,0 +1,172 @@
+---
+import './labs.css';
+import type { Lab, Lang } from './data';
+import { labs, ui, repoUrl } from './data';
+import LabTerminal from './LabTerminal.astro';
+import LabSandbox from './LabSandbox.astro';
+
+interface Props {
+  lab: Lab;
+  lang: Lang;
+  indexHref: string;
+  hrefFor: (slug: string) => string;
+  cta: { title: string; text: string; btn: string; href: string };
+  /** Usuario que aparece en el prompt de la terminal */
+  user?: string;
+}
+
+const { lab, lang, indexHref, hrefFor, cta, user } = Astro.props;
+const t = ui[lang];
+const i = labs.findIndex((l) => l.slug === lab.slug);
+const prev = labs[i - 1];
+const next = labs[i + 1];
+const sourceText = lab.source === 'captured' ? t.sourceCaptured : lab.source === 'readme' ? t.sourceReadme : t.sourceGuide;
+const isSignals = lab.slug === '08-phishing-anatomia';
+---
+
+<article class="lx-page">
+  <div class="lx-wrap">
+    <nav class="lx-crumbs" aria-label="breadcrumb">
+      <a href={indexHref}>~/labs</a><span>/</span><span class="lx-white">{lab.slug}</span>
+    </nav>
+
+    <header class="lx-head">
+      <div class="lx-tags">
+        <span class="lx-tag lx-tag-blue">LAB {lab.n}</span>
+        <span class="lx-tag">{lab.kind === 'tech' ? t.tech : t.business}</span>
+        <span class="lx-tag">{lab.runtime}</span>
+        {lab.tests && <span class="lx-tag lx-tag-ok">✓ {t.testsPassing(lab.tests.pass)}</span>}
+      </div>
+      <h1 class="lx-h1">{lab.title[lang]}</h1>
+      <p class="lx-lead">{lab.summary[lang]}</p>
+      <p class="lx-rules"><span class="lx-warn">[!]</span> {t.rules}</p>
+    </header>
+
+    <div class="lx-grid">
+      <div class="lx-main">
+        {lab.modes && (
+          <section aria-labelledby="sim-h">
+            <h2 id="sim-h" class="lx-h2"><span class="lx-num">01</span>{t.simulation}</h2>
+            <p class="lx-p">{t.simIntro}</p>
+            <LabTerminal lab={lab} lang={lang} user={user} />
+            <p class="lx-note">// {sourceText}</p>
+          </section>
+        )}
+
+        {lab.sandbox && (
+          <section aria-labelledby="sb-h">
+            <h2 id="sb-h" class="lx-h2"><span class="lx-num">02</span>{t.sandbox}</h2>
+            <LabSandbox kind={lab.sandbox} lang={lang} />
+          </section>
+        )}
+
+        {lab.steps && (
+          <section aria-labelledby="steps-h">
+            <h2 id="steps-h" class="lx-h2"><span class="lx-num">01</span>{lab.steps.title[lang]}</h2>
+            <p class="lx-note">// {sourceText}</p>
+            <ol class="lx-steps" data-steps data-progress-tpl={t.progress(0, lab.steps.items.length)}>
+              {lab.steps.items.map((s, k) => (
+                <li class="lx-step">
+                  <label>
+                    <input type="checkbox" class="lx-check" />
+                    <span class="lx-step-time">{s.time ?? String(k + 1).padStart(2, '0')}</span>
+                    <span class="lx-step-body">
+                      <strong>{s.title[lang]}</strong>
+                      {s.detail && <span>{s.detail[lang]}</span>}
+                      {s.who && <em>{t.who}: {s.who[lang]}</em>}
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ol>
+            <div class="lx-progress"><div class="lx-meter"><span data-steps-meter></span></div><span class="lx-note" data-steps-text data-lang={lang}>{t.progress(0, lab.steps.items.length)}</span></div>
+          </section>
+        )}
+
+        {lab.code && (
+          <section aria-labelledby="code-h">
+            <h2 id="code-h" class="lx-h2"><span class="lx-num">{lab.sandbox ? '03' : '02'}</span>{t.code}</h2>
+            <div class="lx-diff">
+              <figure class="lx-code lx-code-before">
+                <figcaption><span class="lx-danger">− {t.before}</span><span>{lab.code.file}</span></figcaption>
+                <pre><code>{lab.code.before}</code></pre>
+              </figure>
+              <figure class="lx-code lx-code-after">
+                <figcaption><span class="lx-ok">+ {t.after}</span><span>{lab.code.file}</span></figcaption>
+                <pre><code>{lab.code.after}</code></pre>
+              </figure>
+            </div>
+          </section>
+        )}
+
+        {lab.extra && (
+          <section aria-labelledby="extra-h">
+            <h2 id="extra-h" class="lx-h2"><span class="lx-num">›</span>{lab.extra.title[lang]}</h2>
+            <ul class="lx-list">
+              {lab.extra.items[lang].map((x) => <li>{x}</li>)}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <aside class="lx-side">
+        <div class="lx-card">
+          <h2 class="lx-h3 lx-danger">{t.problem}</h2>
+          <p class="lx-p">{lab.problem[lang]}</p>
+        </div>
+        <div class="lx-card">
+          <h2 class="lx-h3 lx-warn">{t.impact}</h2>
+          <p class="lx-p">{lab.impact[lang]}</p>
+        </div>
+        <div class="lx-card">
+          <h2 class="lx-h3 lx-ok">{isSignals ? t.signals : t.fix}</h2>
+          <ul class="lx-list">
+            {lab.fix[lang].map((x) => <li>{x}</li>)}
+          </ul>
+        </div>
+        {lab.tests && (
+          <div class="lx-card">
+            <h2 class="lx-h3 lx-cyan">{t.tests} <span class="lx-tag lx-tag-ok">{lab.tests.pass}/{lab.tests.pass}</span></h2>
+            <ul class="lx-tests">
+              {lab.tests.names.map((n) => <li><span class="lx-ok">✔</span> {n}</li>)}
+            </ul>
+          </div>
+        )}
+        <a class="lx-btn lx-btn-ghost lx-block" href={repoUrl(lab.slug)} target="_blank" rel="noopener noreferrer">
+          $ git clone · {t.repo} ↗
+        </a>
+      </aside>
+    </div>
+
+    <section class="lx-cta">
+      <div>
+        <h2 class="lx-h2">{cta.title}</h2>
+        <p class="lx-p">{cta.text}</p>
+      </div>
+      <a class="lx-btn" href={cta.href} {...(/^https?:/.test(cta.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>$ {cta.btn}</a>
+    </section>
+
+    <nav class="lx-pager" aria-label={t.allLabs}>
+      {prev ? <a href={hrefFor(prev.slug)}><span class="lx-note">← {t.prev}</span><strong>{prev.n} · {prev.title[lang]}</strong></a> : <span></span>}
+      <a href={indexHref} class="lx-pager-mid">{t.allLabs}</a>
+      {next ? <a href={hrefFor(next.slug)} class="lx-right"><span class="lx-note">{t.next} →</span><strong>{next.n} · {next.title[lang]}</strong></a> : <span></span>}
+    </nav>
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-steps]').forEach((list) => {
+    const section = list.parentElement!;
+    const meter = section.querySelector<HTMLElement>('[data-steps-meter]')!;
+    const text = section.querySelector<HTMLElement>('[data-steps-text]')!;
+    const boxes = [...list.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+    const es = text.dataset.lang === 'es';
+    const update = () => {
+      const d = boxes.filter((b) => b.checked).length;
+      meter.style.width = `${(d / boxes.length) * 100}%`;
+      meter.classList.toggle('is-ok', d === boxes.length);
+      text.textContent = es ? `${d} de ${boxes.length} completados` : `${d} of ${boxes.length} done`;
+    };
+    boxes.forEach((b) => b.addEventListener('change', update));
+  });
+</script>

@@ -9,14 +9,14 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const t = translations[locale];
 ---
 
-<section id="education" class="section-padding relative">
+<section id="education" class="section-padding section-rule relative">
   <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.04)_0%,transparent_60%)]"
+    class="hidden"
   ></div>
 
   <div class="container-main relative">
     <div class="reveal">
-      <h2 class="section-heading">{t.education.title}</h2>
+      <h2 class="section-heading" data-eyebrow="[08] ~/education">{t.education.title}</h2>
       <p class="mt-6 max-w-2xl text-muted">
         {t.education.subtitle}
       </p>
@@ -55,7 +55,7 @@ const t = translations[locale];
               {
                 data.period && (
                   <p
-                    class="mt-2 text-xs text-muted"
+                    class="mono mt-2 text-xs text-muted"
                   >
                     {data.period}
                   </p>

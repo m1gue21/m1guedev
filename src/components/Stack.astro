@@ -10,14 +10,14 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const t = translations[locale];
 ---
 
-<section id="stack" class="section-padding relative">
+<section id="stack" class="section-padding section-rule relative bg-bg-secondary">
   <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.04)_0%,transparent_60%)]"
+    class="hidden"
   ></div>
 
   <div class="container-main relative">
     <div class="reveal text-center">
-      <h2 class="section-heading section-heading-center">
+      <h2 class="section-heading section-heading-center" data-eyebrow="[05] ~/stack">
         {t.stack.title}
       </h2>
       <p class="mx-auto mt-6 max-w-2xl text-muted">
@@ -56,7 +56,7 @@ const t = translations[locale];
             {
               tech.textOnly ? (
                 <div
-                  class="flex h-10 w-10 items-center justify-center rounded-lg text-[10px] font-bold leading-tight text-white transition-transform duration-300 group-hover:scale-110"
+                  class="mono flex h-10 w-10 items-center justify-center rounded text-[10px] font-bold leading-tight text-white transition-transform duration-300 group-hover:scale-105"
                   style={`background:rgba(${parseInt(tech.color.slice(0, 2), 16)}, ${parseInt(tech.color.slice(2, 4), 16)}, ${parseInt(tech.color.slice(4, 6), 16)}, 0.2); border:1px solid rgba(${parseInt(tech.color.slice(0, 2), 16)}, ${parseInt(tech.color.slice(2, 4), 16)}, ${parseInt(tech.color.slice(4, 6), 16)}, 0.35)`}
                   aria-hidden="true"
                 >

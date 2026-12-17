@@ -9,16 +9,16 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const t = translations[locale];
 ---
 
-<section id="contact" class="section-padding relative overflow-hidden">
+<section id="contact" class="section-padding section-rule relative overflow-hidden bg-bg-secondary">
   <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.08)_0%,transparent_70%)]"
+    class="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[800px] -translate-x-1/2 rounded-full bg-[#367bf0]/10 blur-[120px]"
   ></div>
-  <div class="absolute inset-0 grid-pattern opacity-20"></div>
+  <div class="grid-pattern grid-fade pointer-events-none absolute inset-0"></div>
 
   <div class="container-main relative text-center">
     <div class="reveal">
       <h2
-        class="text-4xl font-bold text-gradient md:text-5xl lg:text-6xl"
+        class="section-heading section-heading-center !text-4xl md:!text-5xl" data-eyebrow="[09] ~/contact"
       >
         {t.contact.title}
       </h2>
@@ -41,7 +41,7 @@ const t = translations[locale];
     <div class="reveal mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center lg:gap-6" style="transition-delay: 150ms">
       <a
         href={`mailto:${site.email}`}
-        class="contact-btn contact-btn-email glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
+        class="contact-btn contact-btn-email glass-card flex items-center justify-center gap-3 px-6 py-4 sm:min-w-[180px]"
         aria-label={`${locale === "es" ? "Correo" : "Email"}: ${site.email}`}
       >
         <img
@@ -52,14 +52,14 @@ const t = translations[locale];
           height="22"
           class="h-5 w-5"
         />
-        <span class="font-semibold">{t.contact.email}</span>
+        <span class="font-medium">{t.contact.email}</span>
       </a>
 
       <a
         href={site.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        class="contact-btn contact-btn-linkedin glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
+        class="contact-btn contact-btn-linkedin glass-card flex items-center justify-center gap-3 px-6 py-4 sm:min-w-[180px]"
         aria-label={locale === "es" ? "Perfil de LinkedIn (se abre en una pestaña nueva)" : "LinkedIn profile (opens in new tab)"}
       >
         <img
@@ -70,14 +70,14 @@ const t = translations[locale];
           height="22"
           class="h-5 w-5"
         />
-        <span class="font-semibold">{t.contact.linkedin}</span>
+        <span class="font-medium">{t.contact.linkedin}</span>
       </a>
 
       <a
         href={whatsappUrl(t.contact.whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        class="contact-btn contact-btn-whatsapp glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
+        class="contact-btn contact-btn-whatsapp glass-card flex items-center justify-center gap-3 px-6 py-4 sm:min-w-[180px]"
         aria-label={`${t.contact.whatsappCta} (${locale === "es" ? "se abre en una pestaña nueva" : "opens in a new tab"})`}
       >
         <img
@@ -88,14 +88,14 @@ const t = translations[locale];
           height="22"
           class="h-5 w-5"
         />
-        <span class="font-semibold">{t.contact.whatsapp}</span>
+        <span class="font-medium">{t.contact.whatsapp}</span>
       </a>
 
       <a
         href={site.github}
         target="_blank"
         rel="noopener noreferrer"
-        class="contact-btn contact-btn-github glass-card flex items-center justify-center gap-3 px-8 py-5 sm:min-w-[180px]"
+        class="contact-btn contact-btn-github glass-card flex items-center justify-center gap-3 px-6 py-4 sm:min-w-[180px]"
         aria-label={locale === "es" ? "Perfil de GitHub (se abre en una pestaña nueva)" : "GitHub profile (opens in new tab)"}
       >
         <img
@@ -106,11 +106,11 @@ const t = translations[locale];
           height="22"
           class="h-5 w-5"
         />
-        <span class="font-semibold">{t.contact.github}</span>
+        <span class="font-medium">{t.contact.github}</span>
       </a>
     </div>
 
-    <p class="reveal mt-8 text-sm text-text-muted" style="transition-delay: 250ms">
+    <p class="reveal mono mt-8 text-xs text-text-muted" style="transition-delay: 250ms">
       {t.contact.response}
     </p>
   </div>

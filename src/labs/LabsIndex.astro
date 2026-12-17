@@ -1,0 +1,52 @@
+---
+import './labs.css';
+import type { Lang } from './data';
+import { labs, ui, REPO } from './data';
+
+interface Props {
+  lang: Lang;
+  hrefFor: (slug: string) => string;
+  /** Qué grupo va primero */
+  first?: 'tech' | 'business';
+}
+
+const { lang, hrefFor, first = 'tech' } = Astro.props;
+const t = ui[lang];
+const groups = (first === 'tech' ? ['tech', 'business'] : ['business', 'tech']) as ('tech' | 'business')[];
+---
+
+<section class="lx-page">
+  <div class="lx-wrap">
+    <header class="lx-head">
+      <p class="lx-crumbs"><span class="lx-white">~/labs</span> <span>· 10</span></p>
+      <h1 class="lx-h1">{t.indexTitle}</h1>
+      <p class="lx-lead">{t.indexIntro}</p>
+      <p class="lx-rules"><span class="lx-warn">[!]</span> {t.rules}</p>
+    </header>
+
+    {groups.map((g) => (
+      <div class="lx-group">
+        <h2 class="lx-h2"><span class="lx-num">{g === 'tech' ? '01–05' : '06–10'}</span>{g === 'tech' ? t.tech : t.business}</h2>
+        <ul class="lx-cards">
+          {labs.filter((l) => l.kind === g).map((l) => (
+            <li>
+              <a class="lx-card lx-card-link" href={hrefFor(l.slug)}>
+                <div class="lx-card-top">
+                  <span class="lx-tag lx-tag-blue">LAB {l.n}</span>
+                  {l.tests ? <span class="lx-tag lx-tag-ok">✓ {l.tests.pass}/{l.tests.pass}</span> : <span class="lx-tag">{l.runtime}</span>}
+                </div>
+                <h3 class="lx-h3">{l.title[lang]}</h3>
+                <p class="lx-p">{l.summary[lang]}</p>
+                <span class="lx-card-cta">{l.modes ? '▶ ' : ''}{t.open} →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <p class="lx-note lx-center">
+      <a href={REPO} target="_blank" rel="noopener noreferrer" class="lx-link">github.com/m1gue21/labs ↗</a>
+    </p>
+  </div>
+</section>
