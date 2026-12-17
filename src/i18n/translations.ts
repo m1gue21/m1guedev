@@ -137,9 +137,9 @@ export const translations: Record<Locale, Translations> = {
       available: "Remote work from Manizales · Serving all of Colombia",
       role: "Founder & software engineer, FreeAgents",
       headline:
-        "Software engineer specialized in web application and API security. I review, fix and protect.",
+        "I find and fix security gaps in websites and APIs.",
       subtitle:
-        "I help SMBs, agencies and software houses in Colombia find and close security gaps in their sites and APIs, always with written authorization and scope.",
+        "Software engineer. Reviews with written authorization and a defined scope.",
       ctaSecurity: "Request a security review",
       ctaProjects: "View projects",
       facts: [
@@ -469,9 +469,9 @@ export const translations: Record<Locale, Translations> = {
       available: "Trabajo remoto desde Manizales · Atiendo todo Colombia",
       role: "Fundador e ingeniero de software, FreeAgents",
       headline:
-        "Ingeniero de software especializado en seguridad de aplicaciones web y APIs. Reviso, corrijo y protejo.",
+        "Encuentro y corrijo fallos de seguridad en sitios web y APIs.",
       subtitle:
-        "Ayudo a pymes, agencias y software houses de Colombia a encontrar y cerrar fallos de seguridad en sus sitios y APIs, siempre con autorización y alcance por escrito.",
+        "Ingeniero de software. Reviso con autorización por escrito y alcance definido.",
       ctaSecurity: "Pedir revisión de seguridad",
       ctaProjects: "Ver proyectos",
       facts: [
