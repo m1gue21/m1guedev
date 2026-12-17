@@ -134,7 +134,7 @@ export const translations: Record<Locale, Translations> = {
       ctaProjects: "View projects",
       facts: [
         { value: "4+", label: "Years of experience" },
-        { value: "5th", label: "DragonJarCon 2026 CTF" },
+        { value: "CTF", label: "DragonJarCon 2026 participant" },
         { value: "ES · EN", label: "Spanish and English" },
       ],
     },
@@ -143,19 +143,19 @@ export const translations: Record<Locale, Translations> = {
       subtitle:
         "Applied security for websites and APIs: find the problem, fix it and confirm it is closed.",
       achievement: {
-        badge: "Achievement",
-        title: "5th place at the DragonJarCon 2026 CTF",
+        badge: "Training",
+        title: "Participant in the DragonJarCon 2026 CTF",
         // TODO: confirm the exact CTF category/format and link to the official result.
         text: "DragonJarCon is a cybersecurity conference organized in Colombia by the DragonJar community. Its CTF (Capture The Flag) is a competition where participants solve security challenges in controlled, authorized environments.",
       },
       reviewTitle: "What I review",
       reviewItems: [
-        { title: "Forms", text: "Input validation and error handling." },
-        { title: "Authentication and sessions", text: "Sign-in, cookies, account recovery and sign-out." },
-        { title: "APIs", text: "Per-resource authorization, rate limits and error responses." },
-        { title: "Server configuration", text: "Security headers, HTTPS and permissions." },
-        { title: "Dependencies", text: "Libraries with known vulnerabilities and unsupported versions." },
-        { title: "Data exposure", text: "Excess data in responses, secrets in code and logs." },
+        { title: "WordPress and WooCommerce sites", text: "Plugins, themes and outdated versions, forms and file uploads, exposed files." },
+        { title: "Email and domain", text: "SPF, DKIM and DMARC, and protection against impersonation of your domain." },
+        { title: "Accounts and access", text: "Weak passwords, two-factor authentication and remote access." },
+        { title: "Custom applications and APIs", text: "Per-resource authorization, sessions, rate limits and error responses." },
+        { title: "Server and hosting", text: "PHP and software versions, security headers, HTTPS and permissions." },
+        { title: "Dependencies and data exposure", text: "Libraries with known vulnerabilities, excess data in responses and secrets in code." },
       ],
       processTitle: "How I work",
       processSteps: [
@@ -166,10 +166,10 @@ export const translations: Record<Locale, Translations> = {
       ],
       service: {
         badge: "Service",
-        name: "Quick security review",
-        priceLabel: "From",
-        price: "COP 350,000 per site",
-        text: "Review of one website with a findings report and recommendations. The final price depends on the scope agreed in writing.",
+        name: "Security review",
+        priceLabel: "Basic check",
+        price: "No cost",
+        text: "A non-invasive review of what any visitor sees on your site, with a one-page summary. A full review, with authorized testing, a findings report and a re-test after the fixes, is quoted according to the scope agreed in writing.",
         cta: "Request a security review",
       },
       note: "I only work on my own systems or on clients' systems with their written authorization.",
@@ -221,7 +221,7 @@ export const translations: Record<Locale, Translations> = {
         'Software engineer and founder of FreeAgents. I focus on <span class="highlight-cyan">web application and API security</span>: reviewing, fixing and protecting, while still building custom web, mobile and <span class="highlight-cyan">AI-powered</span> products that are easy to maintain.<br /><br />Currently studying a cybersecurity specialization (2026). Languages: Spanish (native) · English (professional, B2+)',
       highlights: [
         { value: "4+", label: "Years of experience" },
-        { value: "5th", label: "DragonJarCon 2026 CTF" },
+        { value: "CTF", label: "DragonJarCon 2026 participant" },
         { value: "2026", label: "Cybersecurity specialization (in progress)" },
       ],
     },
@@ -426,7 +426,7 @@ export const translations: Record<Locale, Translations> = {
       ctaProjects: "Ver proyectos",
       facts: [
         { value: "4+", label: "Años de experiencia" },
-        { value: "5.º", label: "CTF DragonJarCon 2026" },
+        { value: "CTF", label: "Participante DragonJarCon 2026" },
         { value: "ES · EN", label: "Español e inglés" },
       ],
     },
@@ -435,19 +435,19 @@ export const translations: Record<Locale, Translations> = {
       subtitle:
         "Seguridad aplicada para sitios web y APIs: encontrar el problema, corregirlo y comprobar que quedó cerrado.",
       achievement: {
-        badge: "Logro",
-        title: "5.º puesto en el CTF de DragonJarCon 2026",
+        badge: "Formación",
+        title: "Participante en el CTF de DragonJarCon 2026",
         // TODO: confirmar nombre exacto de la categoría/modalidad del CTF y enlace al resultado oficial.
         text: "DragonJarCon es un congreso de ciberseguridad organizado en Colombia por la comunidad DragonJar. Su CTF (Capture The Flag) es una competencia donde se resuelven retos de seguridad en entornos controlados y autorizados.",
       },
       reviewTitle: "Qué reviso",
       reviewItems: [
-        { title: "Formularios", text: "Validación de entradas y manejo de errores." },
-        { title: "Autenticación y sesiones", text: "Inicio de sesión, cookies, recuperación de cuenta y cierre de sesión." },
-        { title: "APIs", text: "Autorización por recurso, límites de uso y respuestas de error." },
-        { title: "Configuración del servidor", text: "Cabeceras de seguridad, HTTPS y permisos." },
-        { title: "Dependencias", text: "Librerías con vulnerabilidades conocidas y versiones sin soporte." },
-        { title: "Exposición de datos", text: "Datos de más en respuestas, secretos en el código y registros." },
+        { title: "Sitios WordPress y WooCommerce", text: "Plugins, temas y versiones desactualizadas, formularios y subida de archivos, archivos expuestos." },
+        { title: "Correo y dominio", text: "SPF, DKIM y DMARC, y protección frente a la suplantación de tu dominio." },
+        { title: "Cuentas y accesos", text: "Contraseñas débiles, doble factor de autenticación y accesos remotos." },
+        { title: "Aplicaciones y APIs a la medida", text: "Autorización por recurso, sesiones, límites de uso y respuestas de error." },
+        { title: "Servidor y hosting", text: "Versiones de PHP y del software, cabeceras de seguridad, HTTPS y permisos." },
+        { title: "Dependencias y exposición de datos", text: "Librerías con vulnerabilidades conocidas, datos de más en respuestas y secretos en el código." },
       ],
       processTitle: "Cómo trabajo",
       processSteps: [
@@ -458,10 +458,10 @@ export const translations: Record<Locale, Translations> = {
       ],
       service: {
         badge: "Servicio",
-        name: "Revisión rápida de seguridad",
-        priceLabel: "Desde",
-        price: "350.000 COP por sitio",
-        text: "Revisión de un sitio web con informe de hallazgos y recomendaciones. El precio final depende del alcance acordado por escrito.",
+        name: "Revisión de seguridad",
+        priceLabel: "Chequeo básico",
+        price: "Sin costo",
+        text: "Revisión no invasiva de lo que cualquier visitante ve en tu sitio, con un resumen de una página. La revisión completa, con pruebas autorizadas, informe de hallazgos y nueva prueba tras las correcciones, se cotiza según el alcance acordado por escrito.",
         cta: "Pedir revisión de seguridad",
       },
       note: "Solo trabajo sobre sistemas propios o de clientes que me autorizan por escrito.",
@@ -513,7 +513,7 @@ export const translations: Record<Locale, Translations> = {
         'Ingeniero de software y fundador de FreeAgents. Me enfoco en la <span class="highlight-cyan">seguridad de aplicaciones web y APIs</span>: revisar, corregir y proteger, sin dejar el desarrollo a la medida de productos web, móviles y con <span class="highlight-cyan">IA</span> que sean fáciles de mantener.<br /><br />Cursando una especialización en ciberseguridad (2026). Idiomas: Español (nativo) · Inglés (profesional, B2+)',
       highlights: [
         { value: "4+", label: "Años de experiencia" },
-        { value: "5.º", label: "CTF DragonJarCon 2026" },
+        { value: "CTF", label: "Participante DragonJarCon 2026" },
         { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
       ],
     },
