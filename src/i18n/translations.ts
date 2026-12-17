@@ -134,7 +134,7 @@ export const translations: Record<Locale, Translations> = {
       ctaProjects: "View projects",
       facts: [
         { value: "4+", label: "Years of experience" },
-        { value: "CTF", label: "DragonJarCon 2026 participant" },
+        { value: "2026", label: "Cybersecurity specialization (in progress)" },
         { value: "ES · EN", label: "Spanish and English" },
       ],
     },
@@ -144,9 +144,8 @@ export const translations: Record<Locale, Translations> = {
         "Applied security for websites and APIs: find the problem, fix it and confirm it is closed.",
       achievement: {
         badge: "Training",
-        title: "Participant in the DragonJarCon 2026 CTF",
-        // TODO: confirm the exact CTF category/format and link to the official result.
-        text: "DragonJarCon is a cybersecurity conference organized in Colombia by the DragonJar community. Its CTF (Capture The Flag) is a competition where participants solve security challenges in controlled, authorized environments.",
+        title: "Specialization in Virtual Cybersecurity (IBERO), in progress",
+        text: "Postgraduate program in cybersecurity at Corporación Universitaria Iberoamericana. My focus is web application security, vulnerability analysis, penetration testing and secure infrastructure, applied to the reviews I offer.",
       },
       reviewTitle: "What I review",
       reviewItems: [
@@ -221,7 +220,7 @@ export const translations: Record<Locale, Translations> = {
         'Software engineer and founder of FreeAgents. I focus on <span class="highlight-cyan">web application and API security</span>: reviewing, fixing and protecting, while still building custom web, mobile and <span class="highlight-cyan">AI-powered</span> products that are easy to maintain.<br /><br />Currently studying a cybersecurity specialization (2026). Languages: Spanish (native) · English (professional, B2+)',
       highlights: [
         { value: "4+", label: "Years of experience" },
-        { value: "CTF", label: "DragonJarCon 2026 participant" },
+        { value: "2026", label: "Cybersecurity specialization (in progress)" },
         { value: "2026", label: "Cybersecurity specialization (in progress)" },
       ],
     },
@@ -371,7 +370,7 @@ export const translations: Record<Locale, Translations> = {
           institution: "Corporación Universitaria Iberoamericana (IBERO)",
           period: "2026 – In Progress",
           description:
-            "Postgraduate program (100% virtual, 2 semesters, 29 credits) on responding to digital security threats and incidents, and on planning, implementing and auditing security protocols for organizations.",
+            "Postgraduate program (100% virtual, 2 semesters, 29 credits) on responding to digital security threats and incidents, and on planning, implementing and auditing security protocols. My focus: web application security, vulnerability analysis, penetration testing and secure infrastructure.",
         },
         "software-engineering": {
           degree: "B.S. in Software Engineering",
@@ -426,7 +425,7 @@ export const translations: Record<Locale, Translations> = {
       ctaProjects: "Ver proyectos",
       facts: [
         { value: "4+", label: "Años de experiencia" },
-        { value: "CTF", label: "Participante DragonJarCon 2026" },
+        { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
         { value: "ES · EN", label: "Español e inglés" },
       ],
     },
@@ -436,9 +435,8 @@ export const translations: Record<Locale, Translations> = {
         "Seguridad aplicada para sitios web y APIs: encontrar el problema, corregirlo y comprobar que quedó cerrado.",
       achievement: {
         badge: "Formación",
-        title: "Participante en el CTF de DragonJarCon 2026",
-        // TODO: confirmar nombre exacto de la categoría/modalidad del CTF y enlace al resultado oficial.
-        text: "DragonJarCon es un congreso de ciberseguridad organizado en Colombia por la comunidad DragonJar. Su CTF (Capture The Flag) es una competencia donde se resuelven retos de seguridad en entornos controlados y autorizados.",
+        title: "Especialización en Ciberseguridad Virtual (IBERO), en curso",
+        text: "Posgrado en ciberseguridad en la Corporación Universitaria Iberoamericana. Mi enfoque es la seguridad de aplicaciones web, el análisis de vulnerabilidades, las pruebas de penetración y la infraestructura segura, aplicado a las revisiones que ofrezco.",
       },
       reviewTitle: "Qué reviso",
       reviewItems: [
@@ -513,7 +511,7 @@ export const translations: Record<Locale, Translations> = {
         'Ingeniero de software y fundador de FreeAgents. Me enfoco en la <span class="highlight-cyan">seguridad de aplicaciones web y APIs</span>: revisar, corregir y proteger, sin dejar el desarrollo a la medida de productos web, móviles y con <span class="highlight-cyan">IA</span> que sean fáciles de mantener.<br /><br />Cursando una especialización en ciberseguridad (2026). Idiomas: Español (nativo) · Inglés (profesional, B2+)',
       highlights: [
         { value: "4+", label: "Años de experiencia" },
-        { value: "CTF", label: "Participante DragonJarCon 2026" },
+        { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
         { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
       ],
     },
@@ -663,7 +661,7 @@ export const translations: Record<Locale, Translations> = {
           institution: "Corporación Universitaria Iberoamericana (IBERO)",
           period: "2026 – En curso",
           description:
-            "Posgrado 100 % virtual de 2 semestres y 29 créditos. Formación para responder a amenazas e incidentes de seguridad digital y para planear, implementar y auditar protocolos de seguridad en las organizaciones.",
+            "Posgrado 100 % virtual de 2 semestres y 29 créditos. Formación para responder a amenazas e incidentes de seguridad digital y para planear, implementar y auditar protocolos de seguridad. Mi enfoque: seguridad de aplicaciones web, análisis de vulnerabilidades, pruebas de penetración e infraestructura segura.",
         },
         "software-engineering": {
           degree: "Ingeniería de Software",
