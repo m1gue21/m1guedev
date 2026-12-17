@@ -367,11 +367,11 @@ export const translations: Record<Locale, Translations> = {
       inProgress: "In Progress",
       items: {
         cybersecurity: {
-          degree: "Cybersecurity Specialization",
-          institution: "Universidad Iberoamericana",
+          degree: "Specialization in Virtual Cybersecurity",
+          institution: "Corporación Universitaria Iberoamericana (IBERO)",
           period: "2026 – In Progress",
           description:
-            "Focus on web application security, vulnerability analysis, penetration testing, and secure infrastructure.",
+            "Postgraduate program (100% virtual, 2 semesters, 29 credits) on responding to digital security threats and incidents, and on planning, implementing and auditing security protocols for organizations.",
         },
         "software-engineering": {
           degree: "B.S. in Software Engineering",
@@ -659,11 +659,11 @@ export const translations: Record<Locale, Translations> = {
       inProgress: "En curso",
       items: {
         cybersecurity: {
-          degree: "Especialización en Ciberseguridad",
-          institution: "Universidad Iberoamericana",
+          degree: "Especialización en Ciberseguridad Virtual",
+          institution: "Corporación Universitaria Iberoamericana (IBERO)",
           period: "2026 – En curso",
           description:
-            "Enfoque en seguridad de aplicaciones web, análisis de vulnerabilidades, pruebas de penetración e infraestructura segura.",
+            "Posgrado 100 % virtual de 2 semestres y 29 créditos. Formación para responder a amenazas e incidentes de seguridad digital y para planear, implementar y auditar protocolos de seguridad en las organizaciones.",
         },
         "software-engineering": {
           degree: "Ingeniería de Software",
