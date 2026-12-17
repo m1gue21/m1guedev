@@ -10,14 +10,14 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const t = translations[locale];
 ---
 
-<section id="experience" class="section-padding relative bg-bg-secondary">
+<section id="experience" class="section-padding section-rule relative bg-bg-secondary">
   <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(59,130,246,0.04)_0%,transparent_60%)]"
+    class="hidden"
   ></div>
 
   <div class="container-main relative">
     <div class="reveal">
-      <h2 class="section-heading">{t.experience.title}</h2>
+      <h2 class="section-heading" data-eyebrow="[07] ~/experience">{t.experience.title}</h2>
       <p class="mt-6 max-w-2xl text-muted">
         {t.experience.subtitle}
       </p>
@@ -27,7 +27,7 @@ const t = translations[locale];
     <div class="relative mt-16 md:mt-20">
       <!-- Vertical gradient line -->
       <div
-        class="experience-timeline-line absolute bottom-0 left-[19px] top-0 w-0.5 md:left-[27px]"
+        class="experience-timeline-line absolute bottom-0 left-[19px] top-0 w-px md:left-[27px]"
       ></div>
 
       <div class="space-y-8" id="experience-list">
@@ -41,12 +41,12 @@ const t = translations[locale];
               >
                 <!-- Dot -->
                 <div class="relative z-10 flex w-10 shrink-0 justify-center md:w-14">
-                  <div class="experience-dot mt-7 rounded-full"></div>
+                  <div class="experience-dot mt-7"></div>
                 </div>
 
                 <!-- Connector dot → card -->
                 <div class="mt-7 hidden w-6 shrink-0 items-center sm:flex md:w-8">
-                  <div class="h-px w-full bg-gradient-to-r from-primary/40 to-secondary/20"></div>
+                  <div class="h-px w-full bg-[#26324a]"></div>
                 </div>
 
                 <!-- Card -->
@@ -116,8 +116,7 @@ const t = translations[locale];
                           const iconSrc = getTechIconSrc(tech, "brand");
                           return (
                             <span
-                              class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-white"
-                              style={`background:${hexToRgba(color, 0.15)};border:1px solid ${hexToRgba(color, 0.25)}`}
+                              class="tech-chip"
                             >
                               {iconSrc && (
                                 <img

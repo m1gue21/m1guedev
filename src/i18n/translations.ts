@@ -132,21 +132,21 @@ export const translations: Record<Locale, Translations> = {
       ogImageAlt: "Miguel Angel Gallego — Web & API security, software engineer",
     },
     nav: {
-      links: ["Security", "About", "Skills", "Projects", "Experience", "Contact"],
+      links: ["Security", "Labs", "About", "Skills", "Projects", "Experience", "Contact"],
       cta: "Security review",
     },
     hero: {
       available: "Remote work from Manizales · Serving all of Colombia",
-      role: "Founder & software engineer, FreeAgents",
+      role: "Software & cybersecurity engineer",
       headline:
         "I find and fix security gaps in websites and APIs.",
       subtitle:
         "Software engineer. Reviews with written authorization and a defined scope.",
       ctaSecurity: "Request a security review",
-      ctaProjects: "View projects",
+      ctaProjects: "View labs",
       facts: [
         { value: "4+", label: "Years of experience" },
-        { value: "2026", label: "Cybersecurity specialization (in progress)" },
+        { value: "5", label: "Public security labs" },
         { value: "ES · EN", label: "Spanish and English" },
       ],
     },
@@ -276,7 +276,7 @@ export const translations: Record<Locale, Translations> = {
       highlights: [
         { value: "4+", label: "Years of experience" },
         { value: "2026", label: "Cybersecurity specialization (in progress)" },
-        { value: "2026", label: "Cybersecurity specialization (in progress)" },
+        { value: "5", label: "Published security labs" },
       ],
     },
     stack: {
@@ -474,21 +474,21 @@ export const translations: Record<Locale, Translations> = {
       ogImageAlt: "Miguel Ángel Gallego — Seguridad de aplicaciones web y APIs, ingeniero de software",
     },
     nav: {
-      links: ["Seguridad", "Sobre mí", "Habilidades", "Proyectos", "Experiencia", "Contacto"],
+      links: ["Seguridad", "Labs", "Sobre mí", "Habilidades", "Proyectos", "Experiencia", "Contacto"],
       cta: "Revisión de seguridad",
     },
     hero: {
       available: "Trabajo remoto desde Manizales · Atiendo todo Colombia",
-      role: "Fundador e ingeniero de software, FreeAgents",
+      role: "Ingeniero de software y ciberseguridad",
       headline:
         "Encuentro y corrijo fallos de seguridad en sitios web y APIs.",
       subtitle:
         "Ingeniero de software. Reviso con autorización por escrito y alcance definido.",
       ctaSecurity: "Pedir revisión de seguridad",
-      ctaProjects: "Ver proyectos",
+      ctaProjects: "Ver laboratorios",
       facts: [
         { value: "4+", label: "Años de experiencia" },
-        { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
+        { value: "5", label: "Laboratorios de seguridad públicos" },
         { value: "ES · EN", label: "Español e inglés" },
       ],
     },
@@ -618,7 +618,7 @@ export const translations: Record<Locale, Translations> = {
       highlights: [
         { value: "4+", label: "Años de experiencia" },
         { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
-        { value: "2026", label: "Especialización en ciberseguridad (en curso)" },
+        { value: "5", label: "Laboratorios de seguridad publicados" },
       ],
     },
     stack: {

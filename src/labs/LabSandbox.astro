@@ -1,0 +1,183 @@
+---
+/**
+ * Sandbox en el navegador. Replica la lógica exacta del código del lab
+ * (mismos datos ficticios, mismos códigos de estado). No hay ningún servidor detrás.
+ */
+import type { Lang } from './data';
+
+interface Props {
+  kind: 'idor' | 'login';
+  lang: Lang;
+}
+
+const { kind, lang } = Astro.props;
+const es = lang === 'es';
+const tx = es
+  ? {
+      version: 'Versión',
+      vuln: 'Vulnerable',
+      fixed: 'Corregida',
+      as: 'Sesión de',
+      invoice: 'Factura',
+      send: 'Enviar petición',
+      note: 'Simulación en tu navegador con la misma lógica y los mismos datos ficticios de api.js.',
+      wrong: 'Contraseña incorrecta',
+      right: 'Contraseña correcta',
+      rightCode: 'Contraseña + código de la app',
+      reset: 'Reiniciar',
+      attempts: 'Intentos fallidos registrados',
+      noteLogin: 'Simulación en tu navegador con la misma lógica de login.js: máximo 5 fallos por origen y TOTP obligatorio en la versión corregida. El código de la app se simula como válido.',
+    }
+  : {
+      version: 'Version',
+      vuln: 'Vulnerable',
+      fixed: 'Fixed',
+      as: 'Logged in as',
+      invoice: 'Invoice',
+      send: 'Send request',
+      note: 'Runs in your browser with the same logic and the same fictional data as api.js.',
+      wrong: 'Wrong password',
+      right: 'Correct password',
+      rightCode: 'Password + app code',
+      reset: 'Reset',
+      attempts: 'Failed attempts recorded',
+      noteLogin: 'Runs in your browser with the same logic as login.js: at most 5 failures per origin and a mandatory TOTP in the fixed version. The app code is simulated as valid.',
+    };
+---
+
+<div class="lx-sandbox" data-sandbox={kind}>
+  <div class="lx-sb-row">
+    <span class="lx-sb-label">{tx.version}</span>
+    <div class="lx-seg" role="radiogroup" aria-label={tx.version}>
+      <button type="button" role="radio" aria-checked="true" data-ver="vuln" class="lx-seg-danger">{tx.vuln}</button>
+      <button type="button" role="radio" aria-checked="false" data-ver="fixed" class="lx-seg-ok">{tx.fixed}</button>
+    </div>
+  </div>
+
+  {kind === 'idor' && (
+    <>
+      <div class="lx-sb-row">
+        <label class="lx-sb-label" for="sb-user">{tx.as}</label>
+        <select id="sb-user" class="lx-input" data-user>
+          <option value="ana">Ana (token-ana)</option>
+          <option value="beto">Beto (token-beto)</option>
+        </select>
+        <label class="lx-sb-label" for="sb-id">{tx.invoice}</label>
+        <select id="sb-id" class="lx-input" data-id>
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+        <button type="button" class="lx-btn" data-send>{tx.send} →</button>
+      </div>
+      <pre class="lx-sb-out" aria-live="polite" data-out></pre>
+      <p class="lx-note">{tx.note}</p>
+    </>
+  )}
+
+  {kind === 'login' && (
+    <>
+      <div class="lx-sb-row">
+        <button type="button" class="lx-btn lx-btn-ghost" data-try="wrong">{tx.wrong}</button>
+        <button type="button" class="lx-btn lx-btn-ghost" data-try="right">{tx.right}</button>
+        <button type="button" class="lx-btn lx-btn-ghost" data-try="code">{tx.rightCode}</button>
+        <button type="button" class="lx-btn lx-btn-link" data-reset>{tx.reset}</button>
+      </div>
+      <div class="lx-meter" aria-hidden="true"><span data-meter></span></div>
+      <p class="lx-note"><span data-count>0</span>/5 · {tx.attempts}</p>
+      <pre class="lx-sb-out" aria-live="polite" data-out></pre>
+      <p class="lx-note">{tx.noteLogin}</p>
+    </>
+  )}
+</div>
+
+<script>
+  // Datos y reglas copiados de labs/03-idor-api/api.js y labs/04-login-2fa/login.js
+  const FACTURAS = [
+    { id: 1, dueno: 'ana', cliente: 'Ana (ficticia)', total: 85000 },
+    { id: 2, dueno: 'beto', cliente: 'Beto (ficticio)', total: 132000 },
+    { id: 3, dueno: 'beto', cliente: 'Beto (ficticio)', total: 47000 },
+  ];
+  const MAX_INTENTOS = 5;
+
+  function line(out: HTMLElement, text: string, cls = '') {
+    const d = document.createElement('div');
+    d.className = `lx-line lx-in ${cls}`;
+    d.textContent = text;
+    out.append(d);
+    out.scrollTop = out.scrollHeight;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-sandbox]').forEach((sb) => {
+    const out = sb.querySelector<HTMLElement>('[data-out]')!;
+    let ver: 'vuln' | 'fixed' = 'vuln';
+    const radios = [...sb.querySelectorAll<HTMLButtonElement>('[data-ver]')];
+    let onVersion = () => {};
+    radios.forEach((r) =>
+      r.addEventListener('click', () => {
+        ver = r.dataset.ver as 'vuln' | 'fixed';
+        radios.forEach((x) => x.setAttribute('aria-checked', String(x === r)));
+        onVersion();
+      }),
+    );
+
+    if (sb.dataset.sandbox === 'idor') {
+      const user = sb.querySelector<HTMLSelectElement>('[data-user]')!;
+      const id = sb.querySelector<HTMLSelectElement>('[data-id]')!;
+      const send = () => {
+        const port = ver === 'vuln' ? 8083 : 8084;
+        line(out, `$ curl -H "Authorization: Bearer token-${user.value}" http://127.0.0.1:${port}/api/facturas/${id.value}`, 'lx-white');
+        const f = FACTURAS.find((x) => x.id === Number(id.value));
+        if (!f) return line(out, '{"error":"No existe"} [HTTP 404]', 'lx-muted');
+        if (ver === 'fixed' && f.dueno !== user.value) return line(out, '{"error":"No tienes acceso a este recurso"} [HTTP 403]', 'lx-ok');
+        const ajena = f.dueno !== user.value;
+        line(out, `${JSON.stringify(f)} [HTTP 200]`, ajena ? 'lx-danger' : 'lx-ok');
+      };
+      sb.querySelector('[data-send]')!.addEventListener('click', send);
+      onVersion = () => line(out, `# ${ver === 'vuln' ? 'API vulnerable (8083)' : 'API corregida (8084)'}`, 'lx-muted');
+      send();
+    }
+
+    if (sb.dataset.sandbox === 'login') {
+      const count = sb.querySelector<HTMLElement>('[data-count]')!;
+      const meter = sb.querySelector<HTMLElement>('[data-meter]')!;
+      let fallos = 0;
+      const render = () => {
+        count.textContent = String(Math.min(fallos, MAX_INTENTOS));
+        meter.style.width = `${(Math.min(fallos, MAX_INTENTOS) / MAX_INTENTOS) * 100}%`;
+        meter.classList.toggle('is-full', fallos >= MAX_INTENTOS);
+      };
+      const reset = () => {
+        fallos = 0;
+        out.replaceChildren();
+        render();
+      };
+      onVersion = reset;
+      sb.querySelector('[data-reset]')!.addEventListener('click', reset);
+      sb.querySelectorAll<HTMLButtonElement>('[data-try]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const kind = b.dataset.try!;
+          const port = ver === 'vuln' ? 8085 : 8086;
+          const body = kind === 'wrong' ? '{"clave":"intento"}' : kind === 'right' ? '{"clave":"verano2024"}' : '{"clave":"verano2024","codigo":"••••••"}';
+          line(out, `$ curl -X POST -d '${body}' http://127.0.0.1:${port}/login`, 'lx-white');
+          if (ver === 'fixed' && fallos >= MAX_INTENTOS) {
+            line(out, '{"error":"Demasiados intentos. Intenta más tarde."} [429]', 'lx-ok');
+            return render();
+          }
+          if (kind === 'wrong') {
+            if (ver === 'fixed') fallos++;
+            line(out, '{"error":"Credenciales no válidas"} [401]', ver === 'vuln' ? 'lx-warn' : 'lx-muted');
+          } else if (ver === 'fixed' && kind === 'right') {
+            fallos++;
+            line(out, '{"error":"Credenciales no válidas"} [401]', 'lx-ok');
+          } else {
+            line(out, '{"ok":true} [200]', ver === 'vuln' && kind === 'right' ? 'lx-danger' : 'lx-ok');
+          }
+          render();
+        }),
+      );
+      render();
+    }
+  });
+</script>

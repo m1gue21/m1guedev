@@ -1,20 +1,31 @@
 ---
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
 import "../styles/global.css";
 import { site } from "../data/site";
 import { translations, DEFAULT_LOCALE, localePath, type Locale } from "../i18n/translations";
 
 interface Props {
   locale?: Locale;
+  title?: string;
+  description?: string;
+  /** Rutas de esta página en cada idioma (para canónica y hreflang). Por defecto, la home. */
+  paths?: Record<Locale, string>;
 }
 
-const { locale = DEFAULT_LOCALE } = Astro.props;
+const { locale = DEFAULT_LOCALE, title, description, paths } = Astro.props;
 const meta = translations[locale].meta;
-const pageTitle = meta.title;
-const pageDescription = meta.description;
+const pageTitle = title ?? meta.title;
+const pageDescription = description ?? meta.description;
 
-const canonicalURL = new URL(localePath(locale), Astro.site);
-const altES = new URL(localePath("es"), Astro.site);
-const altEN = new URL(localePath("en"), Astro.site);
+const canonicalURL = new URL(paths?.[locale] ?? localePath(locale), Astro.site);
+const altES = new URL(paths?.es ?? localePath("es"), Astro.site);
+const altEN = new URL(paths?.en ?? localePath("en"), Astro.site);
 const ogImage = new URL(site.seo.ogImage, Astro.site).href;
 const skipLabel = locale === "es" ? "Saltar al contenido" : "Skip to content";
 ---
@@ -53,6 +64,8 @@ const skipLabel = locale === "es" ? "Saltar al contenido" : "Skip to content";
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#080b12" />
+    <meta name="color-scheme" content="dark" />
     <title>{pageTitle}</title>
   </head>
   <body class="bg-bg-primary text-white antialiased">

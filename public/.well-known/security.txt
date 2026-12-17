@@ -1,0 +1,6 @@
+# Reporte de vulnerabilidades / Vulnerability disclosure
+# Si encontraste un fallo de seguridad en este sitio, escríbeme. Respondo en menos de 72 horas.
+Contact: mailto:m1guedev21@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://m1guedev.freeagentsdev.com/.well-known/security.txt

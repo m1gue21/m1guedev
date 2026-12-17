@@ -1,0 +1,18 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import LabsIndex from "../../labs/LabsIndex.astro";
+import { ui } from "../../labs/data";
+
+const lang = "es" as const;
+const paths = { es: "/labs/", en: "/en/labs/" };
+---
+
+<Layout locale={lang} title={`${ui[lang].indexTitle} | Miguel Gallego`} description={ui[lang].indexIntro} paths={paths}>
+  <Navbar locale={lang} onHome={false} langHrefs={paths} />
+  <main id="main-content">
+    <LabsIndex lang={lang} hrefFor={(s) => `/labs/${s}/`} first="tech" />
+  </main>
+  <Footer locale={lang} />
+</Layout>

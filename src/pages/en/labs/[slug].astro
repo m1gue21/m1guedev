@@ -1,0 +1,29 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../../components/Navbar.astro";
+import Footer from "../../../components/Footer.astro";
+import LabDetail from "../../../labs/LabDetail.astro";
+import { labs, type Lab } from "../../../labs/data";
+import { translations } from "../../../i18n/translations";
+import { whatsappUrl } from "../../../data/site";
+
+export function getStaticPaths() {
+  return labs.map((lab) => ({ params: { slug: lab.slug }, props: { lab } }));
+}
+
+const { lab } = Astro.props as { lab: Lab };
+const lang = "en" as const;
+const t = translations[lang];
+const paths = { es: `/labs/${lab.slug}/`, en: `/en/labs/${lab.slug}/` };
+const cta = lang === "es"
+  ? { title: "¿Quieres esta revisión sobre tu sistema?", text: "Con autorización y alcance por escrito, reviso lo mismo en tu sitio o API real y entrego el informe con la corrección.", btn: "Pedir revisión de seguridad", href: whatsappUrl(t.contact.whatsappMessage) }
+  : { title: "Want this review on your own system?", text: "With written authorization and scope, I review the same things on your real site or API and deliver a report with the fix.", btn: "Request a security review", href: whatsappUrl(t.contact.whatsappMessage) };
+---
+
+<Layout locale={lang} title={`Lab ${lab.n}: ${lab.title[lang]} | Miguel Gallego`} description={lab.summary[lang]} paths={paths}>
+  <Navbar locale={lang} onHome={false} langHrefs={paths} />
+  <main id="main-content">
+    <LabDetail lab={lab} lang={lang} indexHref="/en/labs/" hrefFor={(s) => `/en/labs/${s}/`} cta={cta} />
+  </main>
+  <Footer locale={lang} />
+</Layout>

@@ -1,0 +1,144 @@
+---
+import type { Lab, Lang } from './data';
+import { ui } from './data';
+import { lineClass } from './classify';
+
+interface Props {
+  lab: Lab;
+  lang: Lang;
+  user?: string;
+}
+
+const { lab, lang, user = 'miguel' } = Astro.props;
+const t = ui[lang];
+const modes = lab.modes ?? [];
+const first = modes[0];
+const payload = JSON.stringify(
+  modes.map((m) => ({ id: m.id, tone: m.tone, runs: m.runs })),
+);
+const prompt = `${user}㉿labs`;
+---
+
+<div class="lx-term" data-lab-term data-modes={payload} data-dir={`~/labs/${lab.slug}`} data-prompt={prompt}>
+  <div class="lx-term-bar">
+    <span class="lx-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="lx-tabs" role="tablist" aria-label={t.simulation}>
+      {modes.map((m, i) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={['lx-tab', `lx-tab-${m.tone}`]}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-mode={m.id}
+        >
+          {m.label[lang]}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="lx-play" data-play>
+      <span aria-hidden="true">▶</span> <span data-play-label data-play-text={t.play} data-replay-text={t.replay}>{t.play}</span>
+    </button>
+  </div>
+  <div class="lx-term-body" aria-live="polite" data-body>
+    {first?.runs.map((r) => (
+      <>
+        <div class="lx-line"><span class="lx-blue">┌──(</span><span class="lx-cyan">{prompt}</span><span class="lx-blue">)-[</span><span class="lx-white">{`~/labs/${lab.slug}`}</span><span class="lx-blue">]</span></div>
+        <div class="lx-line"><span class="lx-blue">└─$ </span><span class="lx-white">{r.cmd}</span></div>
+        {r.out.map((o) => <div class:list={['lx-line', lineClass(o, first.tone)]}>{o || ' '}</div>)}
+      </>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { lineClass, type Tone } from './classify';
+
+  type Run = { cmd: string; out: string[] };
+  type ModeData = { id: string; tone: Tone; runs: Run[] };
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+  function el(tag: string, cls = '', text = '') {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function promptLine(dir: string, who: string) {
+    const d = el('div', 'lx-line');
+    d.append(el('span', 'lx-blue', '┌──('), el('span', 'lx-cyan', who), el('span', 'lx-blue', ')-['), el('span', 'lx-white', dir), el('span', 'lx-blue', ']'));
+    return d;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-lab-term]').forEach((term) => {
+    const modes: ModeData[] = JSON.parse(term.dataset.modes ?? '[]');
+    const dir = term.dataset.dir ?? '~';
+    const who = term.dataset.prompt ?? 'labs';
+    const body = term.querySelector<HTMLElement>('[data-body]')!;
+    const tabs = [...term.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const playBtn = term.querySelector<HTMLButtonElement>('[data-play]')!;
+    const playLabel = term.querySelector<HTMLElement>('[data-play-label]')!;
+    let current = modes[0]?.id;
+    let token = 0;
+
+    async function run(modeId: string) {
+      const mode = modes.find((m) => m.id === modeId);
+      if (!mode) return;
+      const my = ++token;
+      body.replaceChildren();
+      playBtn.disabled = true;
+      for (const r of mode.runs) {
+        body.append(promptLine(dir, who));
+        const cmdLine = el('div', 'lx-line');
+        const cmd = el('span', 'lx-white');
+        cmdLine.append(el('span', 'lx-blue', '└─$ '), cmd, el('span', 'lx-caret'));
+        body.append(cmdLine);
+        const step = Math.max(1, Math.ceil(r.cmd.length / 45));
+        for (let i = 0; i < r.cmd.length; i += step) {
+          if (my !== token) return;
+          cmd.textContent = r.cmd.slice(0, i + step);
+          await sleep(14);
+        }
+        cmdLine.querySelector('.lx-caret')?.remove();
+        await sleep(260);
+        for (const o of r.out) {
+          if (my !== token) return;
+          const cls = lineClass(o, mode.tone);
+          body.append(el('div', `lx-line lx-in ${cls}`, o || ' '));
+          body.scrollTop = body.scrollHeight;
+          await sleep(110);
+        }
+        await sleep(320);
+      }
+      const end = el('div', 'lx-line');
+      end.append(el('span', 'lx-blue', '└─$ '), el('span', 'lx-caret'));
+      body.append(promptLine(dir, who), end);
+      body.scrollTop = body.scrollHeight;
+      playBtn.disabled = false;
+      playLabel.textContent = playLabel.dataset.replayText ?? '';
+    }
+
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === tab)));
+        current = tab.dataset.mode!;
+        run(current);
+      }),
+    );
+    playBtn.addEventListener('click', () => current && run(current));
+
+    // Se reproduce sola la primera vez que aparece en pantalla
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          if (current) run(current);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(term);
+  });
+</script>

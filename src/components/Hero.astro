@@ -1,6 +1,5 @@
 ---
 import { site, whatsappUrl } from "../data/site";
-import ParticleMesh from "./ParticleMesh.astro";
 import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
 
 interface Props {
@@ -8,125 +7,128 @@ interface Props {
 }
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const t = translations[locale];
+const es = locale === "es";
+
+/*
+ * Contenido de la terminal: refleja datos reales del portafolio
+ * (alcance de trabajo y resultado del laboratorio 03, IDOR en API).
+ */
+const term = es
+  ? {
+      scope: ["autorización por escrito", "alcance y fechas definidos", "sin afectar la operación"],
+      labComment: "# lab 03 · IDOR en API · entorno local",
+      vuln: "Ana lee la factura de Beto",
+      fixed: "bloqueado",
+      report: "informe: impacto, prioridad, corrección y verificación",
+    }
+  : {
+      scope: ["written authorization", "scope and dates agreed", "no impact on operations"],
+      labComment: "# lab 03 · API IDOR · local environment",
+      vuln: "Ana reads Beto's invoice",
+      fixed: "blocked",
+      report: "report: impact, priority, fix and verification",
+    };
+
+// Retraso (ms) con el que aparece cada línea de la terminal
+const d = (i: number) => `animation-delay:${300 + i * 260}ms`;
 ---
 
-<section id="hero" class="relative flex min-h-screen items-center overflow-hidden bg-bg-primary pt-20">
-  <div class="absolute inset-0 grid-pattern opacity-40"></div>
-  <div class="absolute inset-0">
-    <ParticleMesh />
-  </div>
-  <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#050b18] to-transparent"></div>
+<section id="hero" class="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
+  <div class="grid-pattern grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-[#367bf0]/10 blur-[120px]"
+    aria-hidden="true"
+  ></div>
 
-  <div class="container-main relative z-10 py-16 md:py-24">
-    <!-- Mobile: photo first -->
-    <div class="mb-10 flex justify-center md:hidden">
-      <div class="relative">
-        <div class="profile-ring absolute -inset-1 rounded-full opacity-80 blur-sm"></div>
-        <div class="relative rounded-full p-1">
-          <div class="profile-ring absolute inset-0 rounded-full"></div>
+  <div class="container-main relative z-10">
+    <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      <!-- Texto -->
+      <div class="reveal">
+        <div class="mb-7 flex items-center gap-4">
           <img
             src="/images/profile.png"
             alt={site.name}
-            width="200"
-            height="200"
-            class="relative h-[200px] w-[200px] rounded-full border-4 border-[#050b18] object-cover"
+            width="64"
+            height="64"
+            class="h-16 w-16 rounded-md border border-[#26324a] object-cover"
             loading="eager"
             fetchpriority="high"
             decoding="async"
           />
-        </div>
-      </div>
-    </div>
-
-    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-      <!-- Text column -->
-      <div class="reveal text-center lg:text-left">
-        <!-- Available chip -->
-        <div
-          class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5"
-        >
-          <span class="status-dot h-2 w-2 rounded-full bg-emerald-400"></span>
-          <span class="text-xs font-medium text-emerald-300">
-            {t.hero.available}
-          </span>
+          <div class="min-w-0">
+            <p class="font-semibold leading-tight text-white">{site.name}</p>
+            <p class="mono mt-1 text-xs leading-snug text-muted">{t.hero.role}</p>
+          </div>
         </div>
 
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-secondary">
-          {site.name} · {t.hero.role}
-        </p>
-
-        <h1
-          class="text-[32px] font-extrabold leading-[1.15] tracking-[-1px] text-white md:text-[42px] lg:text-[48px]"
-        >
+        <h1 class="text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-white md:text-[46px] lg:text-[52px]">
           {t.hero.headline}
         </h1>
 
-        <p class="mx-auto mt-6 max-w-[540px] text-lg text-muted lg:mx-0">
+        <p class="mt-6 max-w-[540px] text-lg leading-relaxed text-muted">
           {t.hero.subtitle}
         </p>
 
-        <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a
             href={whatsappUrl(t.contact.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-primary w-full sm:w-auto"
+            class="btn-primary"
           >
             {t.hero.ctaSecurity}
-            <span class="sr-only">{locale === "es" ? " (se abre en una pestaña nueva)" : " (opens in a new tab)"}</span>
+            <span class="sr-only">{es ? " (se abre en una pestaña nueva)" : " (opens in a new tab)"}</span>
           </a>
-          <a href="#projects" class="btn-secondary w-full sm:w-auto">
-            {t.hero.ctaProjects}
+          <a href="#labs" class="btn-secondary">
+            {t.hero.ctaProjects} →
           </a>
         </div>
 
-        <ul class="mt-10 flex items-center justify-center lg:justify-start">
+        <p class="mono mt-6 flex items-center gap-2 text-xs text-muted">
+          <span class="status-dot h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>
+          {t.hero.available}
+        </p>
+
+        <dl class="mt-10 grid max-w-[540px] grid-cols-3 border-t border-[#1b2433] pt-6">
           {
             t.hero.facts.map((fact, i) => (
-              <li class="flex items-center">
-                {i > 0 && <span class="mx-4 h-8 w-px bg-white/10 sm:mx-6" aria-hidden="true" />}
-                <div class="text-center lg:text-left">
-                  <p class="text-2xl font-bold text-white">{fact.value}</p>
-                  <p class="text-xs uppercase tracking-wide text-muted">{fact.label}</p>
-                </div>
-              </li>
+              <div class:list={["pr-4", i > 0 && "border-l border-[#1b2433] pl-4"]}>
+                <dt class="sr-only">{fact.label}</dt>
+                <dd class="stat-number whitespace-nowrap text-xl text-white sm:text-2xl">{fact.value}</dd>
+                <dd class="mt-1 text-xs leading-snug text-muted">{fact.label}</dd>
+              </div>
             ))
           }
-        </ul>
+        </dl>
       </div>
 
-      <!-- Photo column — desktop -->
-      <div class="reveal hidden justify-center md:flex" style="transition-delay: 200ms">
-        <div class="relative">
-          <div
-            class="absolute -inset-4 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 blur-3xl"
-          ></div>
-          <div class="relative rounded-full p-1.5">
-            <div class="profile-ring absolute inset-0 rounded-full"></div>
-            <img
-              src="/images/profile.png"
-              alt={site.name}
-              width="280"
-              height="280"
-              class="relative h-[280px] w-[280px] rounded-full border-4 border-[#050b18] object-cover shadow-2xl"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
+      <!-- Terminal -->
+      <div class="reveal min-w-0" style="transition-delay: 150ms">
+        <div class="terminal" role="img" aria-label={es ? "Terminal de ejemplo con el flujo de una revisión de seguridad" : "Example terminal showing a security review workflow"}>
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="ml-2">miguel@m1guedev: ~/labs</span>
+          </div>
+          <div class="terminal-body" aria-hidden="true">
+            <div class="line step" style={d(0)}><span class="t-blue">┌──(</span><span class="t-cyan">miguel㉿m1guedev</span><span class="t-blue">)-[</span><span class="t-white">~</span><span class="t-blue">]</span></div>
+            <div class="line step" style={d(0)}><span class="t-blue">└─$</span> <span class="t-white">cat</span> scope.txt</div>
+            {term.scope.map((s, i) => (
+              <div class="line step" style={d(1 + i * 0.4)}><span class="t-ok">  [✓]</span> {s}</div>
+            ))}
+            <div class="line step mt-3" style={d(3)}><span class="t-blue">┌──(</span><span class="t-cyan">miguel㉿m1guedev</span><span class="t-blue">)-[</span><span class="t-white">~/labs/03-idor-api</span><span class="t-blue">]</span></div>
+            <div class="line step" style={d(3)}><span class="t-blue">└─$</span> <span class="t-white">./verify.sh</span></div>
+            <div class="line step t-muted" style={d(4)}>{term.labComment}</div>
+            <div class="line step" style={d(5)}><span class="t-danger">[VULN ]</span> GET /api/facturas/2 <span class="t-white">→ 200</span>  <span class="t-muted">{term.vuln}</span></div>
+            <div class="line step" style={d(6)}><span class="t-ok">[FIXED]</span> GET /api/facturas/2 <span class="t-white">→ 403</span>  <span class="t-muted">{term.fixed}</span></div>
+            <div class="line step" style={d(7)}><span class="t-cyan">[INFO ]</span> {term.report}</div>
+            <div class="line step mt-3" style={d(8)}><span class="t-blue">┌──(</span><span class="t-cyan">miguel㉿m1guedev</span><span class="t-blue">)-[</span><span class="t-white">~</span><span class="t-blue">]</span></div>
+            <div class="line step" style={d(8)}><span class="t-blue">└─$</span> <span class="cursor"></span></div>
           </div>
         </div>
+        <a href={es ? "/labs/03-idor-api/" : "/en/labs/03-idor-api/"} class="mono mt-3 inline-block text-[11px] text-muted hover:text-secondary">
+          {es ? "// resumen del laboratorio 03 · ver la simulación completa →" : "// summary of lab 03 · see the full simulation →"}
+        </a>
       </div>
     </div>
   </div>
-
-  <!-- Scroll indicator -->
-  <a
-    href="#security"
-    class="scroll-indicator absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-muted"
-    aria-label={locale === "es" ? "Bajar a la siguiente sección" : "Scroll to next section"}
-  >
-    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-    </svg>
-  </a>
 </section>
