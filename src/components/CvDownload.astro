@@ -1,0 +1,44 @@
+---
+import { translations, DEFAULT_LOCALE, type Locale } from "../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const c = translations[locale].cv;
+
+const files = {
+  es: { href: "/cv/CV-Miguel-Gallego-ES.pdf", name: "CV-Miguel-Gallego-ES.pdf" },
+  en: { href: "/cv/CV-Miguel-Gallego-EN.pdf", name: "CV-Miguel-Gallego-EN.pdf" },
+};
+const other: Locale = locale === "es" ? "en" : "es";
+---
+
+<section id="cv" class="section-padding section-rule relative">
+  <div class="container-main relative">
+    <div class="reveal">
+      <h2 class="section-heading" data-eyebrow="[09] ~/cv.pdf">{c.title}</h2>
+      <p class="mt-6 max-w-2xl text-muted">{c.subtitle}</p>
+    </div>
+
+    <div class="reveal mt-10 flex flex-col gap-4 sm:flex-row" style="transition-delay: 100ms">
+      <a
+        href={files[locale].href}
+        download={files[locale].name}
+        class="btn-primary inline-flex w-full justify-center sm:w-auto"
+      >
+        {c.primaryLabel}
+      </a>
+      <a
+        href={files[other].href}
+        download={files[other].name}
+        lang={other}
+        class="btn-secondary inline-flex w-full justify-center sm:w-auto"
+      >
+        {c.secondaryLabel}
+      </a>
+    </div>
+
+    <p class="reveal mono mt-6 text-xs text-text-muted" style="transition-delay: 200ms">{c.meta}</p>
+  </div>
+</section>

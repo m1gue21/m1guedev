@@ -109,6 +109,13 @@ export interface Translations {
       }
     >;
   };
+  cv: {
+    title: string;
+    subtitle: string;
+    primaryLabel: string;
+    secondaryLabel: string;
+    meta: string;
+  };
   contact: {
     title: string;
     subtitle: string;
@@ -447,6 +454,13 @@ export const translations: Record<Locale, Translations> = {
           institution: "SENA",
         },
       },
+    },
+    cv: {
+      title: "Download my CV",
+      subtitle: "My full résumé as a PDF, with links to my projects and security labs.",
+      primaryLabel: "Download CV in English (PDF)",
+      secondaryLabel: "Descargar CV en español (PDF)",
+      meta: "Updated December 2026 · 2 pages · single-column PDF, ATS-friendly",
     },
     contact: {
       title: "Let's work together",
@@ -789,6 +803,13 @@ export const translations: Record<Locale, Translations> = {
           institution: "SENA",
         },
       },
+    },
+    cv: {
+      title: "Descargar mi CV",
+      subtitle: "Mi hoja de vida completa en PDF, con enlaces a mis proyectos y laboratorios de seguridad.",
+      primaryLabel: "Descargar CV en español (PDF)",
+      secondaryLabel: "Download CV in English (PDF)",
+      meta: "Actualizado en diciembre de 2026 · 2 páginas · PDF de una columna, compatible con sistemas ATS",
     },
     contact: {
       title: "Trabajemos juntos",
