@@ -23,6 +23,16 @@ export interface Translations {
     service: { badge: string; name: string; priceLabel: string; price: string; text: string; cta: string };
     note: string;
   };
+  labs: {
+    title: string;
+    subtitle: string;
+    badge: string;
+    problemLabel: string;
+    evidenceLabel: string;
+    fixLabel: string;
+    note: string;
+    items: { title: string; problem: string; evidence: string; fix: string }[];
+  };
   report: {
     title: string;
     subtitle: string;
@@ -172,6 +182,47 @@ export const translations: Record<Locale, Translations> = {
         cta: "Request a security review",
       },
       note: "I only work on my own systems or on clients' systems with their written authorization.",
+    },
+    labs: {
+      title: "Labs",
+      subtitle: "Reproducible demonstrations of common flaws and their fixes, with automated tests. Everything runs in local environments with fictional data: no real site was touched.",
+      badge: "Published",
+      problemLabel: "The problem",
+      evidenceLabel: "Evidence",
+      fixLabel: "The fix",
+      note: "The code and tests for each lab are available if you want to review them.",
+      items: [
+        {
+          title: "Spoofed email: SPF, DKIM and DMARC",
+          problem: "Without these records, anyone can send email that looks like it comes from your company.",
+          evidence: "The checker flags the sample zone as spoofable (2 high findings, 1 medium) and the fixed one as protected.",
+          fix: "Strict SPF, a published DKIM key and DMARC in quarantine with reports.",
+        },
+        {
+          title: "Misconfigured server",
+          problem: "A site that announces its versions, sends no security headers and leaves an .env file and a backup accessible.",
+          evidence: "10 findings (2 high, 6 medium, 2 low) in the vulnerable version and none in the fixed one.",
+          fix: "Block hidden and backup files, send the six headers and stop announcing versions.",
+        },
+        {
+          title: "Reading another user's data through an API",
+          problem: "The API checks that you signed in, but not that the invoice is yours: changing the number in the URL returns another customer's invoice.",
+          evidence: "A user reads another customer's invoice in the vulnerable version and gets a 403 in the fixed one.",
+          fix: "Check on the server, on every request, that the resource belongs to the requester.",
+        },
+        {
+          title: "Weak sign-in and two-factor authentication",
+          problem: "With no attempt limit and no second factor, a weak or leaked password is enough to get in.",
+          evidence: "30 failed attempts with no lockout in the vulnerable version; lockout on the sixth attempt and a required code in the fixed one.",
+          fix: "Attempt limits, a one-time code (TOTP) and a slow hash for passwords.",
+        },
+        {
+          title: "Insecure file upload",
+          problem: "A form that accepts any file and name lets someone host pages on your site and write outside the uploads folder.",
+          evidence: "The vulnerable version accepts an .html file and a name with ../; the fixed one rejects both.",
+          fix: "Allowed-extension list, content check, server-generated file name and a size limit.",
+        },
+      ],
     },
     report: {
       title: "Sample report",
@@ -463,6 +514,47 @@ export const translations: Record<Locale, Translations> = {
         cta: "Pedir revisión de seguridad",
       },
       note: "Solo trabajo sobre sistemas propios o de clientes que me autorizan por escrito.",
+    },
+    labs: {
+      title: "Laboratorios",
+      subtitle: "Demostraciones propias y reproducibles de fallos comunes y su corrección, con pruebas automáticas. Todo en entornos locales y con datos ficticios: ningún sitio real fue tocado.",
+      badge: "Publicado",
+      problemLabel: "El problema",
+      evidenceLabel: "Evidencia",
+      fixLabel: "La corrección",
+      note: "El código y las pruebas de cada laboratorio están disponibles si los quieres revisar.",
+      items: [
+        {
+          title: "Correo suplantado: SPF, DKIM y DMARC",
+          problem: "Sin estos registros, cualquiera puede enviar correos que parecen venir de tu empresa.",
+          evidence: "El revisor marca la zona de ejemplo como suplantable (2 hallazgos altos, 1 medio) y la corregida como protegida.",
+          fix: "SPF estricto, clave DKIM publicada y DMARC en cuarentena con informes.",
+        },
+        {
+          title: "Servidor mal configurado",
+          problem: "Un sitio que anuncia sus versiones, no envía cabeceras de seguridad y deja un .env y un respaldo accesibles.",
+          evidence: "10 hallazgos (2 altos, 6 medios, 2 bajos) en la versión vulnerable y ninguno en la corregida.",
+          fix: "Bloquear archivos ocultos y de respaldo, enviar las seis cabeceras y dejar de anunciar versiones.",
+        },
+        {
+          title: "Acceso a datos de otro usuario en una API",
+          problem: "La API verifica que iniciaste sesión, pero no que la factura sea tuya: cambiar el número en la URL entrega la de otro cliente.",
+          evidence: "Una usuaria lee la factura de otro cliente en la versión vulnerable y recibe 403 en la corregida.",
+          fix: "Comprobar en el servidor, en cada petición, que el recurso pertenece a quien lo pide.",
+        },
+        {
+          title: "Inicio de sesión débil y doble factor",
+          problem: "Sin límite de intentos ni segundo factor, una contraseña débil o filtrada basta para entrar.",
+          evidence: "30 intentos fallidos sin bloqueo en la versión vulnerable; bloqueo al sexto intento y código obligatorio en la corregida.",
+          fix: "Límite de intentos, código de un solo uso (TOTP) y hash lento para las contraseñas.",
+        },
+        {
+          title: "Subida de archivos insegura",
+          problem: "Un formulario que acepta cualquier archivo y nombre permite alojar páginas en tu sitio y escribir fuera de la carpeta de subidas.",
+          evidence: "La versión vulnerable acepta un .html y un nombre con ../; la corregida los rechaza.",
+          fix: "Lista de extensiones permitidas, revisión del contenido, nombre generado por el servidor y límite de tamaño.",
+        },
+      ],
     },
     report: {
       title: "Ejemplo de informe",
